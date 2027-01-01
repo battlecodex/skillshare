@@ -9,6 +9,25 @@ All notable changes to skillshare are documented here. For the full commit histo
 
 ---
 
+## [0.40.0] - 2027-01-01
+
+
+### New Features
+
+* **ui:** list the skills that not every target has on the relation map ([#2406](https://github.com/runkids/skillshare/issues/2406)) ([615c23e](https://github.com/runkids/skillshare/commit/615c23e91bf3cfec82c6f1a253de1060fa0b5bbf)), refs [#2377](https://github.com/runkids/skillshare/issues/2377)
+
+
+### Bug Fixes
+
+* **config:** refuse relative source folders in the global config ([#2412](https://github.com/runkids/skillshare/issues/2412)) ([6a8de75](https://github.com/runkids/skillshare/commit/6a8de7500b64872831825969dee8ddbdb4b7ac99)), refs [#1933](https://github.com/runkids/skillshare/issues/1933)
+* **doctor:** report config settings sync refuses ([#1850](https://github.com/runkids/skillshare/issues/1850)) ([#2404](https://github.com/runkids/skillshare/issues/2404)) ([8956b8c](https://github.com/runkids/skillshare/commit/8956b8cdba692b953c3fc6869f4eb83a0d14729a))
+* **plugin:** let prune remove unused copies of one package ([#2407](https://github.com/runkids/skillshare/issues/2407)) ([070e20f](https://github.com/runkids/skillshare/commit/070e20f484b0119b33d5155a0c313fc1204ecf2e))
+* **push:** include Git's message when a commit fails ([#2410](https://github.com/runkids/skillshare/issues/2410)) ([0e33240](https://github.com/runkids/skillshare/commit/0e332400f43cc1b263f9a35df86878ff70588314))
+* **restore:** preview without --force and say restore cannot recover the source ([#2411](https://github.com/runkids/skillshare/issues/2411)) ([b64a8c0](https://github.com/runkids/skillshare/commit/b64a8c09fc8f481916047e59218f914a21c11194))
+* **target:** count only delivered agents in merge mode ([#1603](https://github.com/runkids/skillshare/issues/1603)) ([c5fddd9](https://github.com/runkids/skillshare/commit/c5fddd903646820f99df59ece8360e0d739fa897))
+* **update:** discard local edits of agents with --force ([#2074](https://github.com/runkids/skillshare/issues/2074)) ([c1b0085](https://github.com/runkids/skillshare/commit/c1b0085a4d9c1a5321bf067fe3ba3d1a6b7ecb07))
+* **upgrade:** find new versions without GitHub's API limit ([#2409](https://github.com/runkids/skillshare/issues/2409)) ([60cadcb](https://github.com/runkids/skillshare/commit/60cadcb3a9938e5bb9d581fb1584f301c5de934d))
+
 ## [0.39.0] - 2027-01-01
 
 ### Behavior Changes
