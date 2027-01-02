@@ -82,7 +82,7 @@ In addition to token analysis, `analyze` runs a built-in lint engine against eve
 | `missing-name` | error | `name` field is empty or missing |
 | `missing-description` | error | `description` field is empty or missing |
 | `empty-body` | error | Skill body (after frontmatter) is empty |
-| `description-too-short` | warning | Description under 50 characters |
+| `description-too-short` | warning | Description scores below 50. Han, Hiragana, Katakana and Hangul characters count as 3 each, all others as 1 |
 | `description-too-long` | warning | Description exceeds 1024-character target limit |
 | `description-near-limit` | warning | Description between 900–1024 characters |
 | `body-too-long` | warning | Skill body (after frontmatter) is more than 500 lines; move detail into reference files |

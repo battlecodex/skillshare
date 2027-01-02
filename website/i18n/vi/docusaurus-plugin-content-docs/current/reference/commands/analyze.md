@@ -82,7 +82,7 @@ Ngoài phân tích token, `analyze` chạy một bộ máy lint tích hợp sẵ
 | `missing-name` | error | Trường `name` trống hoặc bị thiếu |
 | `missing-description` | error | Trường `description` trống hoặc bị thiếu |
 | `empty-body` | error | Thân skill (sau frontmatter) trống |
-| `description-too-short` | warning | Mô tả dưới 50 ký tự |
+| `description-too-short` | warning | Tổng điểm của mô tả dưới 50. Mỗi ký tự Hán, Hiragana, Katakana hoặc Hangul tính 3 điểm, các ký tự khác tính 1 điểm |
 | `description-too-long` | warning | Mô tả vượt quá giới hạn đích 1024 ký tự |
 | `description-near-limit` | warning | Mô tả trong khoảng 900–1024 ký tự |
 | `body-too-long` | warning | Thân skill (sau frontmatter) dài hơn 500 dòng; hãy chuyển chi tiết vào file tham chiếu |
