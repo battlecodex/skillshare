@@ -81,7 +81,7 @@ token 估算使用 `chars / 4` 作为近似值。
 | `missing-name` | error | `name` 字段为空或缺失 |
 | `missing-description` | error | `description` 字段为空或缺失 |
 | `empty-body` | error | skill 正文（frontmatter 之后）为空 |
-| `description-too-short` | warning | 描述不足 50 个字符 |
+| `description-too-short` | warning | 描述的加权长度不足 50。汉字、平假名、片假名和韩文字符每个计 3，其余字符每个计 1 |
 | `description-too-long` | warning | 描述超过 1024 字符的目标上限 |
 | `description-near-limit` | warning | 描述介于 900–1024 字符之间 |
 | `body-too-long` | warning | Skill 正文（front matter 之后）超过 500 行；请把细节移到参考文件中 |

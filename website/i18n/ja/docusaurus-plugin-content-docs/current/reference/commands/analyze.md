@@ -81,7 +81,7 @@ skillshare analyze --fail-on error      # exit 1 when a skill has a lint error
 | `missing-name` | error | `name` フィールドが空または欠落している |
 | `missing-description` | error | `description` フィールドが空または欠落している |
 | `empty-body` | error | Skill 本文（フロントマター以降）が空である |
-| `description-too-short` | warning | 説明文が 50 文字未満 |
+| `description-too-short` | warning | 説明文の換算値が 50 未満。漢字、ひらがな、カタカナ、ハングルは 1 文字を 3、その他は 1 として計算 |
 | `description-too-long` | warning | 説明文が目標上限の 1024 文字を超えている |
 | `description-near-limit` | warning | 説明文が 900〜1024 文字の範囲にある |
 | `body-too-long` | warning | Skill 本文（front matter の後）が 500 行を超えている。詳細は参照ファイルへ移す |
