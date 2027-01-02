@@ -255,7 +255,7 @@ func AgentRepoSource(entry *MetadataEntry, opts ParseOptions) (*Source, error) {
 		raw = strings.TrimSuffix(root, "/")
 	}
 	if entry.IsLocalSource() {
-		raw += "/" // ".." alone does not parse as a path
+		raw += "/" // the cut leaves "" for "/" and "C:" for "C:/"
 	}
 	source, err := ParseSourceWithOptions(raw, opts)
 	if err != nil {
