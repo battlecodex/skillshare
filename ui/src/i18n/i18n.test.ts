@@ -63,6 +63,12 @@ describe('i18n dictionaries', () => {
     }
   });
 
+  // An English plural ending passed as a value shows up in every language.
+  it('leaves no plural ending to a placeholder', () => {
+    for (const [key, english] of Object.entries(messagesByLocale.en))
+      expect(placeholders(english), key).not.toContain('s');
+  });
+
   // Memory metadata lives in the frontmatter. A quote marker named here would send people, and the
   // agents that get the copied prompts, back to a format that is ordinary text.
   it('names no quote marker for memory metadata in any locale', () => {
