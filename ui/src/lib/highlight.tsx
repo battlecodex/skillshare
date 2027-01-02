@@ -43,6 +43,30 @@ export function langOf(name: string) {
   return s.includes('.') ? s.slice(s.lastIndexOf('.') + 1) : s;
 }
 
+const PROSE = new Set([
+  ...MARKDOWN,
+  'mdc',
+  'txt',
+  'text',
+  'goosehints',
+  'clinerules',
+  'cursorrules',
+]);
+const BUILD_FILES = new Set(['makefile', 'dockerfile']);
+
+/** Text that can be in any language, line by line. Code, a script without an extension included, runs left to right. */
+export function isProse(path: string, content = '') {
+  const name = path.slice(Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\')) + 1);
+  const lang = langOf(name);
+  if (PROSE.has(lang)) return true;
+  return (
+    !name.includes('.') &&
+    !Object.hasOwn(PARSERS, lang) &&
+    !BUILD_FILES.has(lang) &&
+    !content.startsWith('#!')
+  );
+}
+
 export const isMarkdown = (name: string) => MARKDOWN.has(langOf(name));
 
 /** Scripts often have no extension; their first line says what runs them. */

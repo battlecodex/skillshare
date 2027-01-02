@@ -276,7 +276,7 @@ function ImportSourceEditor({
         <CodeEditor
           value={content}
           onChange={onContent}
-          lang={tomlInput ? '' : yamlInput ? 'yaml' : 'json'}
+          lang={tomlInput ? 'toml' : yamlInput ? 'yaml' : 'json'}
           placeholder={SNIPPET_PLACEHOLDER}
           ariaLabel={t('mcp.snippet')}
           disabled={saving}

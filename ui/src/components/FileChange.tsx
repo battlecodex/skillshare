@@ -31,7 +31,7 @@ function Lines({ before, after, mark }: Pick<FileChangeProps, 'before' | 'after'
     box.scrollTop = Math.max(0, box.scrollTop + top - LEAD);
   }, [before, after, mark]);
   return (
-    <div ref={ref} className="ss-diff" dir="auto">
+    <div ref={ref} className="ss-diff" dir="ltr">
       {lines.map((l, i) => (
         <div
           key={i}
@@ -39,7 +39,7 @@ function Lines({ before, after, mark }: Pick<FileChangeProps, 'before' | 'after'
           data-mark={i + 1 === mark ? '' : undefined}
         >
           <span aria-hidden="true">{l.kind === 'add' ? '+' : l.kind === 'del' ? '−' : ''}</span>
-          <span>{l.text || ' '}</span>
+          <span dir="auto">{l.text || ' '}</span>
         </div>
       ))}
     </div>

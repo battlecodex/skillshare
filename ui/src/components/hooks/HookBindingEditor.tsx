@@ -338,6 +338,7 @@ function CommandCards({
                     <>
                       <CodeEditor
                         value={r.command}
+                        lang="shell"
                         onChange={(command) => patch(r.id, { command })}
                         ariaLabel={`${t('hooks.command')} ${i + 1}`}
                         placeholder={commandPlaceholder(agent)}
@@ -416,6 +417,7 @@ function ScriptFiles({
               </div>
               <CodeEditor
                 value={f.content}
+                lang="shell"
                 onChange={(content) => patch(f.id, { content })}
                 ariaLabel={`${t('hooks.fileContent')} ${i + 1}`}
                 disabled={disabled}

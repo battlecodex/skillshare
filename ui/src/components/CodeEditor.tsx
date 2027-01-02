@@ -19,6 +19,8 @@ const chrome = EditorView.theme({
   '&.cm-focused': { outline: 'none' },
   '.cm-scroller': { backgroundColor: 'inherit', fontFamily: 'var(--fm)', lineHeight: '1.65' },
   '.cm-content': { padding: '10px 0', caretColor: 'var(--ink)' },
+  // As far from the edge as the text of the other lines is from the numbers.
+  '.cm-line:dir(rtl)': { paddingRight: '6px' },
   // CodeMirror draws its own cursor, black unless the theme is marked dark, so follow the ink colour instead.
   '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--ink)' },
   '.cm-gutters': {
@@ -63,6 +65,8 @@ const chrome = EditorView.theme({
     fontStyle: 'normal',
     color: 'var(--ink-3)',
   },
+  // Written in the language of the page, inside an editor that runs left to right.
+  '.cm-note, .cm-diagnostic, .cm-completionDetail, .cm-placeholder': { unicodeBidi: 'plaintext' },
   '.cm-diagnostic': { padding: '6px 10px', borderLeft: 'none' },
   '.cm-diagnostic-error': { color: 'var(--bad)' },
   '.cm-diagnostic-warning': { color: 'var(--ink-2)' },
@@ -132,6 +136,17 @@ function decorateLines(lineDecor: (lines: string[]) => LineDecor[]) {
   return EditorView.decorations.compute(['doc'], build);
 }
 
+const ownDirection = Decoration.line({ attributes: { dir: 'auto' } });
+/** Each line runs the way its first letter does, for text that can be in any language. */
+const lineDirections = [
+  EditorView.perLineTextDirection.of(true),
+  EditorView.decorations.compute(['doc'], ({ doc }) =>
+    Decoration.set(
+      Array.from({ length: doc.lines }, (_, i) => ownDirection.range(doc.line(i + 1).from)),
+    ),
+  ),
+];
+
 const marked = Decoration.line({ class: 'cm-marked' });
 
 /** Tints every line markLine accepts, recomputed as the text changes. */
@@ -164,7 +179,7 @@ function showPlace(view: EditorView, line?: number) {
 interface Props {
   value: string;
   onChange: (value: string) => void;
-  /** 'json' highlights and auto-indents; 'typescript' and 'javascript' use the JavaScript mode; anything else edits plain text. */
+  /** 'json' highlights and auto-indents; 'typescript' and 'javascript' use the JavaScript mode; other code edits plain. Empty is text in any language, each line in its own direction. */
   lang?: string;
   placeholder?: string;
   ariaLabel: string;
@@ -230,6 +245,7 @@ export default function CodeEditor({
       chrome,
       syntaxHighlighting(classHighlighter),
       EditorView.contentAttributes.of({ 'aria-label': ariaLabel }),
+      ...(lang ? [] : [lineDirections]),
       ...(lang === 'json' ? [json()] : []),
       ...(lang === 'yaml' ? [yaml()] : []),
       ...(lang === 'typescript' || lang === 'javascript'
@@ -247,6 +263,7 @@ export default function CodeEditor({
   );
   return (
     <div
+      dir="ltr"
       className={`ss-code !overflow-hidden !p-0 !whitespace-normal focus-within:!border-[var(--accent)] ${className}`}
     >
       <CodeMirror

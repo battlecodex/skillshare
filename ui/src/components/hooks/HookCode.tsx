@@ -54,7 +54,7 @@ export default function HookCode({
   const lines = useMemo(() => highlightLines(text.replace(/\n$/, ''), lang), [text, lang]);
   const raw = text.split('\n');
   return (
-    <div className={`hc-code ss-code ${className}`}>
+    <div dir="ltr" className={`hc-code ss-code ${className}`}>
       <div className="min-w-0 flex-1">
         {lines.map((l, i) => {
           const n = (raw[i]?.match(/^\s*/)?.[0].length ?? 0) + 2;

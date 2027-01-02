@@ -528,7 +528,7 @@ function BriefBlock({ text, whole }: { text: string; whole: boolean }) {
   const source = whole ? '' : end < 0 ? text : text.slice(0, end);
   return (
     <div className="pb-2">
-      <div className="rounded-[var(--r-inner)] border border-line bg-surface px-3.5 py-2.5">
+      <div className="rounded-[var(--r-inner)] border border-line bg-surface px-3.5 py-2.5 [unicode-bidi:plaintext]">
         {source && (
           <span dir="ltr" className="font-mono text-[12px] font-semibold">
             {source}

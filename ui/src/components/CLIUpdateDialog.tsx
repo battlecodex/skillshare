@@ -87,7 +87,10 @@ export default function CLIUpdateDialog({
                 <span className="text-[13px] font-semibold">
                   {t(failed.other ? 'cliSkills.failed.reason' : 'cliSkills.failed.message', cli)}
                 </span>
-                <pre className="m-0 max-h-[200px] overflow-auto rounded-[var(--r-ctl)] bg-bad-bg px-3 py-2.5 font-mono text-[13px] whitespace-pre-wrap text-bad [overflow-wrap:anywhere]">
+                <pre
+                  dir="auto"
+                  className="m-0 max-h-[200px] overflow-auto rounded-[var(--r-ctl)] bg-bad-bg px-3 py-2.5 font-mono text-[13px] whitespace-pre-wrap text-bad [overflow-wrap:anywhere]"
+                >
                   {failed.message}
                 </pre>
               </div>

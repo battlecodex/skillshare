@@ -25,6 +25,7 @@ export default function RegexTester({
         <span>Pattern</span>
         <textarea
           rows={2}
+          dir="ltr"
           className="ss-inp area font-mono !text-[12.5px]"
           value={pattern}
           onChange={(e) => onPatternChange(e.target.value)}
@@ -37,6 +38,7 @@ export default function RegexTester({
         <span>{t('auditRules.regex.testInput')}</span>
         <textarea
           rows={4}
+          dir={testInput ? 'auto' : undefined}
           className="ss-inp area font-mono !text-[12.5px]"
           value={testInput}
           onChange={(e) => setTestInput(e.target.value)}

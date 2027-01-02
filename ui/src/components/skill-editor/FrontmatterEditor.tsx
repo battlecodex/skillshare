@@ -200,6 +200,7 @@ export default function FrontmatterEditor({
       case 'multiline':
         return (
           <textarea
+            dir="auto"
             aria-label={f.key}
             className="ss-inp area max-h-[420px] w-full resize-y outline-none !min-h-[140px] [field-sizing:content]"
             value={scalarText(value)}

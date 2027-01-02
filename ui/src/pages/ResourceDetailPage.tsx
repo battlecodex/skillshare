@@ -1453,9 +1453,9 @@ function AuditTab({
           <span className="flex min-w-0 flex-1 flex-col gap-2">
             <span className="font-semibold">{f.message}</span>
             {open && f.snippet && (
-              <span className="ss-code block !overflow-x-auto !py-2.5">
+              <span dir="ltr" className="ss-code block !overflow-x-auto !py-2.5">
                 {f.line > 0 && <span className="ln">{f.line}</span>}
-                {f.snippet}
+                <bdi>{f.snippet}</bdi>
               </span>
             )}
             {f.severityContext === 'python-inert' && (

@@ -85,7 +85,7 @@ export function PasteText({
         tabIndex={0}
         aria-label={title}
         aria-busy={!ready}
-        className={`ss-old ${fill ? 'px-5 py-4 md:min-h-0 md:flex-1 md:overflow-y-auto' : `${children ? 'h-[min(300px,26dvh)]' : 'max-h-[min(300px,26dvh)] min-h-[72px]'} overflow-y-auto px-4 py-3`} text-[13px] leading-[1.7] whitespace-pre-wrap [overflow-wrap:anywhere] focus-visible:!-outline-offset-2`}
+        className={`ss-old ${fill ? 'px-5 py-4 md:min-h-0 md:flex-1 md:overflow-y-auto' : `${children ? 'h-[min(300px,26dvh)]' : 'max-h-[min(300px,26dvh)] min-h-[72px]'} overflow-y-auto px-4 py-3`} text-[13px] leading-[1.7] whitespace-pre-wrap [unicode-bidi:plaintext] [overflow-wrap:anywhere] focus-visible:!-outline-offset-2`}
       >
         {children ??
           pathParts(value).map((part, i) =>

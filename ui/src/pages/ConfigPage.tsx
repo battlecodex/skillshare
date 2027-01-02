@@ -455,7 +455,7 @@ export default function ConfigPage() {
           </div>
         </div>
       )}
-      <div className="ss-code !overflow-hidden !p-0">
+      <div dir="ltr" className="ss-code !overflow-hidden !p-0">
         <CodeMirror
           key={tab}
           value={editor.value}

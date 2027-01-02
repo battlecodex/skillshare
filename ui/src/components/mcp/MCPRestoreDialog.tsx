@@ -128,7 +128,7 @@ export default function MCPRestoreDialog({ backups, initialId, onClose, onRestor
                 <span className="flex-1">{error || preview.error?.message}</span>
               </div>
             ) : (
-              <div className="ss-code min-h-full">
+              <div dir="ltr" className="ss-code min-h-full">
                 {preview.data?.changes.map((c) => (
                   <span
                     key={c.name}

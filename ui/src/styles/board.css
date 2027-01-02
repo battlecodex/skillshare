@@ -16,13 +16,13 @@
   }
   .ss-tbl :is(th, td) {
     padding: 8px 12px;
-    text-align: left;
+    text-align: start;
     vertical-align: top;
     border-bottom: 1px solid var(--line-soft);
     overflow-wrap: break-word;
   }
   .ss-tbl :is(th, td) + :is(th, td) {
-    border-left: 1px solid var(--line-soft);
+    border-inline-start: 1px solid var(--line-soft);
   }
   .ss-tbl tr:last-child > :is(th, td) {
     border-bottom: 0;

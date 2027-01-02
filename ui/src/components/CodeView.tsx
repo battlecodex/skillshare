@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { highlightLines, isMarkdown } from '../lib/highlight';
+import { highlightLines, isMarkdown, isProse } from '../lib/highlight';
 
 interface Props {
   content: string;
@@ -27,6 +27,7 @@ export default function CodeView({
   const cur = useRef<HTMLDivElement>(null);
   const lines = useMemo(() => highlightLines(content.replace(/\n$/, ''), lang), [content, lang]);
   const wrap = isMarkdown(lang);
+  const prose = isProse(lang, content);
   const digits = String(lines.length).length;
   const marked = useMemo(() => new Set(marks), [marks]);
   const tinted = useMemo(() => new Set(tints), [tints]);
@@ -39,7 +40,7 @@ export default function CodeView({
   }, [content, target]);
 
   return (
-    <div ref={box} className={`ss-code relative !overflow-auto ${className}`}>
+    <div ref={box} dir="ltr" className={`ss-code relative !overflow-auto ${className}`}>
       <div className={wrap ? '' : 'min-w-max'}>
         {lines.map((node, i) => (
           <div
@@ -50,7 +51,10 @@ export default function CodeView({
             <span className="ln text-right" style={{ minWidth: `${digits}ch` }}>
               {i + 1}
             </span>
-            <span className={wrap ? 'whitespace-pre-wrap [overflow-wrap:anywhere]' : ''}>
+            <span
+              dir={prose ? 'auto' : undefined}
+              className={wrap ? 'whitespace-pre-wrap [overflow-wrap:anywhere]' : ''}
+            >
               {node}
             </span>
           </div>

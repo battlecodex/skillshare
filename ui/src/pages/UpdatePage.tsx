@@ -1965,7 +1965,10 @@ export default function UpdatePage({ kind }: { kind: Kind }) {
                             </div>
                           </div>
                           <Reveal open={Boolean(trouble && open && message)} className="-mt-2">
-                            <pre className="m-0 ml-[38px] mt-2 p-3 rounded-lg bg-sunken font-mono text-xs leading-relaxed text-ink-2 whitespace-pre-wrap break-words">
+                            <pre
+                              dir="auto"
+                              className="m-0 ml-[38px] mt-2 p-3 rounded-lg bg-sunken font-mono text-xs leading-relaxed text-ink-2 whitespace-pre-wrap break-words"
+                            >
                               {message}
                             </pre>
                           </Reveal>

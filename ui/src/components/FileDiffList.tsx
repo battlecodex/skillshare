@@ -7,6 +7,7 @@ import { queryKeys } from '../lib/queryKeys';
 import { useT } from '../i18n';
 import Button from './Button';
 import Spinner from './Spinner';
+import { isProse } from '../lib/highlight';
 
 /** What a remote skill changed since install, each file diffed against the installed version. */
 export function LocalChanges({ relPath }: { relPath: string }) {
@@ -54,6 +55,7 @@ export default function FileDiffList({ files }: { files: LocalFileChange[] }) {
     <div className="flex flex-col gap-3">
       {files.map((f) => {
         const lines = f.diff.replace(/\n$/, '').split('\n');
+        const prose = isProse(f.path, lines[0].slice(2));
         const cut = lines.length > SHOWN_LINES && !expanded.has(f.path);
         return (
           <div key={f.path}>
@@ -66,6 +68,7 @@ export default function FileDiffList({ files }: { files: LocalFileChange[] }) {
               <p className="m-0 text-[13px] text-ink-3">{t('update.preview.binary')}</p>
             ) : (
               <pre
+                dir="ltr"
                 className="ss-code !max-h-[40vh] !overflow-auto !whitespace-pre-wrap"
                 style={{ overflowWrap: 'anywhere' }}
               >
@@ -79,7 +82,8 @@ export default function FileDiffList({ files }: { files: LocalFileChange[] }) {
                       key={i}
                       className={l.startsWith('+ ') ? 'add' : l.startsWith('- ') ? 'del' : 'block'}
                     >
-                      {l || ' '}
+                      {l.slice(0, 2) || ' '}
+                      <bdi dir={prose ? 'auto' : 'ltr'}>{l.slice(2)}</bdi>
                     </span>
                   ),
                 )}

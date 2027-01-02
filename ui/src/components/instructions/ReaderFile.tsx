@@ -42,7 +42,7 @@ function Part({ part, alone }: { part: FilePart; alone: boolean }) {
           {part.shared ?? t('instructions.who.own')}
         </h4>
       )}
-      <pre>{(cut && !all ? lines.slice(0, CUT) : lines).join('\n')}</pre>
+      <pre dir="auto">{(cut && !all ? lines.slice(0, CUT) : lines).join('\n')}</pre>
       {cut && (
         <button
           type="button"

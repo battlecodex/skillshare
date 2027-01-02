@@ -102,7 +102,9 @@ export default function PluginShareDialog({ plugins, initial, onClose }: Props) 
         </div>
         <Checkbox size="sm" label={t('plugins.shareAsk')} checked={ask} onChange={setAsk} />
         {command && (
-          <code className="ss-code block !whitespace-pre-wrap break-all !py-2">{command}</code>
+          <code dir="ltr" className="ss-code block !whitespace-pre-wrap break-all !py-2">
+            {command}
+          </code>
         )}
       </div>
       <div className="df">

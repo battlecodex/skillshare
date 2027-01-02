@@ -149,7 +149,7 @@ export function MissingEntries({
               {note && <p className="m-0 text-[13px] text-ink-2">{note}</p>}
               {skipNote && <p className="m-0 text-[13px] text-ink-2">{skipNote}</p>}
               {problems && (
-                <p className="m-0 text-[13px] text-bad whitespace-pre-line break-words">
+                <p dir="auto" className="m-0 text-[13px] text-bad whitespace-pre-line break-words">
                   {problems}
                 </p>
               )}

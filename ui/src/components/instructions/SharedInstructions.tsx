@@ -515,6 +515,7 @@ function FilePanel({
                 </>
               ) : (
                 <pre
+                  dir="auto"
                   className="px-[18px] pt-3 pb-3.5 font-mono text-[12.5px] leading-[1.7] whitespace-pre-wrap text-ink"
                   style={{ overflowWrap: 'anywhere' }}
                 >

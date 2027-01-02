@@ -9,14 +9,21 @@ export default function McpRunDiff({ details }: { details: string[] }) {
     <span className="flex flex-col gap-2.5">
       {/* An added server's command or URL comes first, then what it receives. */}
       {other.map((line) => (
-        <span key={line} className="font-mono text-xs break-all text-ink-2">
+        <span
+          key={line}
+          dir="ltr"
+          className="font-mono text-xs break-all text-ink-2 rtl:text-right"
+        >
           {line}
         </span>
       ))}
       {changes.map((c) => (
         <span key={c.field} className="flex flex-col gap-1">
           <span className="font-mono text-xs text-ink-3">{c.field}</span>
-          <span className="flex flex-col overflow-hidden rounded-[var(--r-inner)] border border-line-soft bg-sunken font-mono text-xs">
+          <span
+            dir="ltr"
+            className="flex flex-col overflow-hidden rounded-[var(--r-inner)] border border-line-soft bg-sunken font-mono text-xs"
+          >
             {c.before !== undefined && (
               <Line
                 sign="−"

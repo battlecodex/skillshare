@@ -11,6 +11,7 @@ import SegmentedControl from '../SegmentedControl';
 import Spinner from '../Spinner';
 import Tabs, { TabButton } from '../Tabs';
 import { diffLines } from '../skill-editor/DiffView';
+import { isProse } from '../../lib/highlight';
 
 interface Props {
   set: DuplicateSet;
@@ -63,6 +64,7 @@ export default function DuplicateCompareDialog({ set, keep, onKeep, onBack }: Pr
         : '';
   const a = text(left, leftFile);
   const b = text(right, rightFile);
+  const prose = isProse(file, b || a);
   const diff = useMemo(
     () =>
       a === undefined || b === undefined
@@ -85,9 +87,17 @@ export default function DuplicateCompareDialog({ set, keep, onKeep, onBack }: Pr
   );
   // One row holds both sides, so a wrapped line keeps the other side level with it.
   const cell = (cell: DiffCell, changed: boolean, tone: 'del' | 'add') => (
-    <span className={`flex min-w-0 !m-0 !px-2 ${!changed ? '' : !cell ? 'bg-sunken' : tone}`}>
+    <span
+      dir="ltr"
+      className={`flex min-w-0 !m-0 !px-2 ${!changed ? '' : !cell ? 'bg-sunken' : tone}`}
+    >
       <span className="ln w-8 shrink-0 select-none pr-2 text-right">{cell?.n ?? ''}</span>
-      <span className="min-w-0 flex-1 whitespace-pre-wrap break-all">{cell?.text || ' '}</span>
+      <span
+        dir={prose ? 'auto' : undefined}
+        className="min-w-0 flex-1 whitespace-pre-wrap break-all"
+      >
+        {cell?.text || ' '}
+      </span>
     </span>
   );
 

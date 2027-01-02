@@ -283,7 +283,7 @@ export default function AuditRulesYaml({ isProjectMode, onSaveStateChange }: Aud
 
   return layout(
     <>
-      <div className="ss-code !overflow-hidden !p-0">
+      <div dir="ltr" className="ss-code !overflow-hidden !p-0">
         <CodeMirror
           value={raw}
           onChange={handleChange}
