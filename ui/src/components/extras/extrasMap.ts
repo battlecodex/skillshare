@@ -143,6 +143,8 @@ const CARD_WIDTH = 320;
 const LINES = 160;
 const LIST_ROW = 36;
 export const SEARCH_PAST = 12;
+// Below this the cards have no room for their text, so the picture scrolls sideways instead.
+const MIN_WIDTH = 700;
 
 /** One height for every pick, so the dialog never jumps. */
 export function mapHeight(map: ExtrasMap): number {
@@ -153,6 +155,11 @@ export function mapHeight(map: ExtrasMap): number {
   const long = Math.max(map.extras.length, map.targets.length);
   const list = long * LIST_ROW + (long > SEARCH_PAST ? 110 : 76);
   return Math.max(500, Math.min(680, 100 + Math.max(most * 66 + 40, list)));
+}
+
+/** How wide the picture is in a box of `room`. An item tied to nothing is alone in it, so it always fits. */
+export function mapWidth(map: ExtrasMap, focus: string, room: number): number {
+  return linksOf(map, focus).length === 0 ? room : Math.max(room, MIN_WIDTH);
 }
 
 /** The picked item large on its side, and a card across from it for each item it is tied to. */

@@ -149,7 +149,7 @@ export function MissingEntries({
               {note && <p className="m-0 text-[13px] text-ink-2">{note}</p>}
               {skipNote && <p className="m-0 text-[13px] text-ink-2">{skipNote}</p>}
               {problems && (
-                <p className="m-0 text-[13px] text-bad whitespace-pre-line break-words">
+                <p dir="auto" className="m-0 text-[13px] text-bad whitespace-pre-line break-words">
                   {problems}
                 </p>
               )}
@@ -187,7 +187,10 @@ export function MissingEntries({
                         : 'tracked'}
                     </span>
                   )}
-                  <span className="min-w-0 flex-1 truncate font-mono text-xs text-ink-3">
+                  <span
+                    dir="ltr"
+                    className="min-w-0 flex-1 truncate font-mono text-xs text-ink-3 rtl:text-right"
+                  >
                     {sourceCommand(e.source) ?? parseRemoteURL(e.source)?.ownerRepo ?? e.source}
                   </span>
                   <span className="w-5 grid place-items-center">

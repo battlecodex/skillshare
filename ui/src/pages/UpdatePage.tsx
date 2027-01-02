@@ -1194,7 +1194,10 @@ export default function UpdatePage({ kind }: { kind: Kind }) {
           {t('cliSkills.from', { cli: unit.items[0].cli.label })}
         </span>
       ) : (
-        <span className="basis-full md:basis-auto font-mono text-xs text-ink-3 truncate">
+        <span
+          dir="ltr"
+          className="basis-full md:basis-auto font-mono text-xs text-ink-3 truncate rtl:text-right"
+        >
           {sourceLabel(unit.source)}
         </span>
       )}
@@ -1689,7 +1692,10 @@ export default function UpdatePage({ kind }: { kind: Kind }) {
                       >
                         {skill.name}
                       </span>
-                      <span className="basis-full md:basis-auto font-mono text-xs text-ink-3 truncate">
+                      <span
+                        dir="ltr"
+                        className="basis-full md:basis-auto font-mono text-xs text-ink-3 truncate rtl:text-right"
+                      >
                         {sourceLabel(skill.source)} · {skill.path}
                       </span>
                     </span>
@@ -1770,7 +1776,9 @@ export default function UpdatePage({ kind }: { kind: Kind }) {
               </span>
               <div className="flex flex-col min-w-0 gap-1">
                 <span className="nm m">{repo.name}</span>
-                <span className="font-mono text-xs break-all">{repo.target}</span>
+                <span dir="ltr" className="font-mono text-xs break-all rtl:text-right">
+                  {repo.target}
+                </span>
                 <span className="text-[13px]">{t('update.linkedRepos.note')}</span>
               </div>
             </div>
@@ -1957,7 +1965,10 @@ export default function UpdatePage({ kind }: { kind: Kind }) {
                             </div>
                           </div>
                           <Reveal open={Boolean(trouble && open && message)} className="-mt-2">
-                            <pre className="m-0 ml-[38px] mt-2 p-3 rounded-lg bg-sunken font-mono text-xs leading-relaxed text-ink-2 whitespace-pre-wrap break-words">
+                            <pre
+                              dir="auto"
+                              className="m-0 ml-[38px] mt-2 p-3 rounded-lg bg-sunken font-mono text-xs leading-relaxed text-ink-2 whitespace-pre-wrap break-words"
+                            >
                               {message}
                             </pre>
                           </Reveal>

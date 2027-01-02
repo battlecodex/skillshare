@@ -14,6 +14,8 @@ import { lineDiff } from '../instructions/instructionsView';
 import { fileBackupErrorMessage, fileLabel, reasonKey } from './backupView';
 import Tabs, { TabButton } from '../Tabs';
 import { useLogWarning } from '../memory/useLogWarning';
+import DiffText from '../instructions/DiffText';
+import { isProse } from '../../lib/highlight';
 
 /** Shows what a file goes back to, then restores that version. */
 export default function FileRestoreDialog({
@@ -64,6 +66,7 @@ export default function FileRestoreDialog({
     .filter(Boolean)
     .join(' ');
   const lines = data ? data.content.replace(/\n$/, '').split('\n') : [];
+  const prose = isProse(path, data?.content);
 
   return (
     <DialogShell
@@ -108,20 +111,20 @@ export default function FileRestoreDialog({
             </Tabs>
             <div className="ss-list !shadow-none" role="tabpanel">
               <pre
+                dir="ltr"
                 className="ss-code !max-h-[320px] !overflow-auto !rounded-none !border-0 !whitespace-pre-wrap"
                 style={{ overflowWrap: 'anywhere' }}
               >
                 {tab === 'diff'
                   ? lineDiff(data.current, data.content).map((l, i) => (
-                      <span key={i} className={l.kind === 'same' ? 'block' : l.kind}>
-                        {l.kind === 'add' ? '+ ' : l.kind === 'del' ? '− ' : '  '}
-                        {l.text || ' '}
-                      </span>
+                      <DiffText key={i} line={l} prose={prose} />
                     ))
                   : lines.map((l, i) => (
                       <span key={i} className="flex">
                         <span className="ln w-6 shrink-0 text-right">{i + 1}</span>
-                        <span className="min-w-0 flex-1">{l || ' '}</span>
+                        <span dir={prose ? 'auto' : undefined} className="min-w-0 flex-1">
+                          {l || ' '}
+                        </span>
                       </span>
                     ))}
               </pre>

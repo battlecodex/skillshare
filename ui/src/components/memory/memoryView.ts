@@ -6,7 +6,7 @@ import type {
   MemoryNote,
   MemoryRecap,
 } from '../../api/memory';
-import type { useT } from '../../i18n';
+import { isolatedPath, withoutIsolates, type useT } from '../../i18n';
 import { shortenHome } from '../../lib/paths';
 import { instructionsErrorMessage } from '../instructions/instructionsView';
 import { isCurrent } from './noteProperties';
@@ -52,6 +52,7 @@ export const HIDDEN_PATH = '[hidden]';
 
 const FINDING_GROUPS: { code: MemoryFinding['code']; tone: 'warn' | 'off' }[] = [
   { code: 'sensitive_note', tone: 'warn' },
+  { code: 'suspicious_note', tone: 'warn' },
   { code: 'index_conflict', tone: 'warn' },
   { code: 'index_error', tone: 'warn' },
   { code: 'unreadable', tone: 'warn' },
@@ -121,7 +122,8 @@ export interface EditReason {
 /**
  * The line, counted from 1, where an edit of `path` should start, given the note as it reads now.
  * Only a line known to be in this note as it is: the first one a fix would change, the one that
- * names a watched source, or an old replacement mark. Anything else has no line.
+ * names a watched source, or an old replacement mark. A suspicious line is the exception: its text
+ * is never sent, so the line it was found at has to do. Anything else has no line.
  */
 export function editLine(content: string, path: string, { finding, change }: EditReason) {
   if (change?.path === path) {
@@ -137,6 +139,8 @@ export function editLine(content: string, path: string, { finding, change }: Edi
     const line = finding.start ? content.split('\n')[finding.start - 1] : undefined;
     return line && /^\s*>\s*superseded by\b/i.test(line) ? finding.start : undefined;
   }
+  if (finding.code === 'suspicious_note')
+    return finding.start && content.split('\n')[finding.start - 1] ? finding.start : undefined;
   return isSourceFinding(finding) ? watchLine(content, finding) : undefined;
 }
 
@@ -297,8 +301,9 @@ export function topicAbove(topic = '', heading = '') {
 }
 
 /** Every text offered for pasting into an agent starts with what must never be written down. A
- *  folder the server gives no label for stands as <root> or <project>, explained here. */
-export const agentPrompt = (text: string, t: ReturnType<typeof useT>, inProject = false) =>
+ *  folder the server gives no label for stands as <root> or <project>, explained here. This one
+ *  is for the screen: its paths still carry the marks `t()` puts around them. */
+export const shownPrompt = (text: string, t: ReturnType<typeof useT>, inProject = false) =>
   [
     t('memory.privacyRule'),
     text.includes('<root>') && t('memory.promptRoot', { scope: inProject ? '-p' : '-g' }),
@@ -307,6 +312,10 @@ export const agentPrompt = (text: string, t: ReturnType<typeof useT>, inProject 
   ]
     .filter(Boolean)
     .join('\n\n');
+
+/** `shownPrompt` as it is copied, without those marks. */
+export const agentPrompt = (...args: Parameters<typeof shownPrompt>) =>
+  withoutIsolates(shownPrompt(...args));
 
 const ERRORS: Record<string, string> = {
   memory_conflict: 'memory.conflict',
@@ -347,7 +356,7 @@ export const guidanceFailures = (
   errors
     .map(
       ({ path, error, code }) =>
-        `${shortenHome(path)}: ${code === 'memory_guidance_stale' ? t('memory.guidanceStale') : error}`,
+        `${isolatedPath(shortenHome(path))}: ${code === 'memory_guidance_stale' ? t('memory.guidanceStale') : error}`,
     )
     .join('\n');
 

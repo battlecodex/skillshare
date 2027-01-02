@@ -109,6 +109,7 @@ export default function BundleReviewDialog({
                       <McpRunDiff details={item.details} />
                     ) : null}
                     <span
+                      dir={item.action === 'blocked' ? 'auto' : undefined}
                       className={`text-xs text-ink-3 ${item.action === 'blocked' ? 'whitespace-pre-wrap font-mono' : ''}`}
                     >
                       {item.action === 'blocked' && item.reason

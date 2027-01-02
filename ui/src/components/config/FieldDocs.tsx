@@ -112,7 +112,9 @@ export default function FieldDocs({ fieldPath, docs }: FieldDocsProps) {
         <span className="text-[12px] font-semibold text-ink-3">
           {t('config.panel.fieldExample')}
         </span>
-        <pre className="ss-code !whitespace-pre-wrap break-all !px-3 !py-2.5">{doc.example}</pre>
+        <pre dir="ltr" className="ss-code !whitespace-pre-wrap break-all !px-3 !py-2.5">
+          {doc.example}
+        </pre>
       </div>
     </div>
   );

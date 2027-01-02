@@ -107,11 +107,29 @@ func recordedSource(entry *MetadataEntry, opts ParseOptions) (source *Source, re
 	if err != nil || repo.HasSubdir() || !repoURLsMatch(repo.CloneURL, entry.RepoURL) {
 		return source, false, nil
 	}
-	rebuilt, err := ParseSourceWithOptions(buildDiscoverySkillSource(repo, entry.Subdir), opts)
-	if err != nil || rebuilt.Subdir != entry.Subdir {
+	rebuilt, err := WithSubdir(repo, entry.Subdir, opts)
+	if err != nil {
 		return source, false, nil
 	}
 	return rebuilt, true, nil
+}
+
+// WithSubdir returns repoSource pointing at subdir of the same repository, in
+// the string form that parses back to that repository and path. A source that
+// already names a subdirectory, or an empty subdir, is returned as is.
+func WithSubdir(repoSource *Source, subdir string, opts ParseOptions) (*Source, error) {
+	subdir = strings.ReplaceAll(subdir, "\\", "/")
+	if subdir == "" || repoSource.HasSubdir() {
+		return repoSource, nil
+	}
+	rebuilt, err := ParseSourceWithOptions(buildDiscoverySkillSource(repoSource, subdir), opts)
+	if err != nil {
+		return nil, err
+	}
+	if rebuilt.Subdir != subdir {
+		return nil, fmt.Errorf("cannot address %q inside %s", subdir, repoSource.Raw)
+	}
+	return rebuilt, nil
 }
 
 func discoverySourceRoot(discovery *DiscoveryResult) string {
@@ -237,7 +255,7 @@ func AgentRepoSource(entry *MetadataEntry, opts ParseOptions) (*Source, error) {
 		raw = strings.TrimSuffix(root, "/")
 	}
 	if entry.IsLocalSource() {
-		raw += "/" // ".." alone does not parse as a path
+		raw += "/" // the cut leaves "" for "/" and "C:" for "C:/"
 	}
 	source, err := ParseSourceWithOptions(raw, opts)
 	if err != nil {
@@ -1196,7 +1214,8 @@ func installFromGitSubdir(source *Source, destPath string, result *InstallResult
 		var err error
 		resolved, err = resolveUpdateSubdir(tempRepoPath, source.Subdir, opts.recordedSubdir)
 		if err != nil {
-			return nil, err
+			result.upstream = listUpstream(source, tempRepoPath) // it may be renamed there
+			return result, err
 		}
 		if resolved != source.Subdir {
 			source.Subdir = resolved

@@ -16,7 +16,7 @@ export default function DiffPreview({ diff, onClickLine, onRevert }: DiffPreview
 
   return (
     <div className="flex flex-col gap-2.5">
-      <div className="ss-list !shadow-none font-mono text-xs">
+      <div dir="ltr" className="ss-list !shadow-none font-mono text-xs">
         {diff.lines.map((line, i) => {
           const added = line.type === 'add';
           const target = added ? line.newLine : line.oldLine;

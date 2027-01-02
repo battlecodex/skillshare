@@ -566,7 +566,7 @@ export default function AuditPage() {
                   className="ss-code max-h-48 !overflow-y-auto !px-3.5 !py-2.5 !whitespace-pre-wrap [overflow-wrap:anywhere]"
                 >
                   <span className="ln">{accepting.finding.line}</span>
-                  {accepting.finding.snippet}
+                  <bdi>{accepting.finding.snippet}</bdi>
                 </div>
               )}
               {/* A finding about the resource as a whole has "." for its file. */}
@@ -647,9 +647,9 @@ function ResultGroup({
       <div className={`flex min-w-0 flex-1 flex-col gap-2 ${f.acknowledged ? 'opacity-75' : ''}`}>
         <span className="text-[13.5px] font-semibold">{f.message}</span>
         {f.snippet && (
-          <div className="ss-code max-w-full overflow-x-auto !px-3.5 !py-2.5">
+          <div dir="ltr" className="ss-code max-w-full overflow-x-auto !px-3.5 !py-2.5">
             <span className="ln">{f.line}</span>
-            {f.snippet}
+            <bdi>{f.snippet}</bdi>
           </div>
         )}
         {f.severityContext === 'python-inert' && (
@@ -665,7 +665,7 @@ function ResultGroup({
           </span>
         )}
         <span className="truncate font-mono text-[12px] text-ink-3" title={f.file}>
-          {f.file}:{f.line}
+          <bdi dir="ltr">{`${f.file}:${f.line}`}</bdi>
           {(f.ruleId || f.pattern) && ` · ${t('audit.rule', { rule: f.ruleId || f.pattern })}`}
         </span>
         {!!f.relatedLocations?.length && <RelatedLocations locations={f.relatedLocations} />}

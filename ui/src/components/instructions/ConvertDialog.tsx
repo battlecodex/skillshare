@@ -21,6 +21,7 @@ import {
   takenName,
 } from './instructionsView';
 import { invalidate } from '../../lib/queryEvents';
+import DiffText from './DiffText';
 
 const METHODS: ConvertMethod[] = ['import', 'rename', 'copy'];
 // The share picker's choice for a new shared file; real names are extras names.
@@ -334,7 +335,8 @@ function ChangePreview({ change, label }: { change: InstructionsChange; label: s
     <div className="ss-list !shadow-none">
       <div className="ss-lh !normal-case">
         <span
-          className="min-w-0 flex-1 truncate font-mono text-[12.5px] font-semibold text-ink"
+          dir={label === shortenHome(change.path) ? 'ltr' : undefined}
+          className="min-w-0 flex-1 truncate font-mono text-[12.5px] font-semibold text-ink rtl:text-right"
           title={change.path}
         >
           {label}
@@ -348,14 +350,12 @@ function ChangePreview({ change, label }: { change: InstructionsChange; label: s
         </span>
       </div>
       <pre
+        dir="ltr"
         className="ss-code !max-h-[220px] !rounded-none !border-0 !overflow-auto !whitespace-pre-wrap"
         style={{ overflowWrap: 'anywhere' }}
       >
         {lines.map((l, i) => (
-          <span key={i} className={l.kind === 'same' ? 'block' : l.kind}>
-            {l.kind === 'add' ? '+ ' : l.kind === 'del' ? '− ' : '  '}
-            {l.text || ' '}
-          </span>
+          <DiffText key={i} line={l} />
         ))}
       </pre>
     </div>

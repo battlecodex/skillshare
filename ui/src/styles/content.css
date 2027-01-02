@@ -93,7 +93,15 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding-left: 22px;
+    padding-inline-start: 22px;
+  }
+  /* Each item, cell and paragraph inside a block in its own order; an item stays beside its bullet. */
+  .ss-prose :is(li, p, summary, th, td) {
+    unicode-bidi: plaintext;
+  }
+  .ss-prose li {
+    text-align: -webkit-match-parent;
+    text-align: match-parent;
   }
   .ss-prose ul {
     list-style: disc;
@@ -114,11 +122,11 @@
     margin-top: 4px;
   }
   .ss-prose li.task-list-item {
-    margin-left: -20px;
+    margin-inline-start: -20px;
     list-style: none;
   }
   .ss-prose li.task-list-item input {
-    margin-right: 7px;
+    margin-inline-end: 7px;
     accent-color: var(--accent);
     vertical-align: -1px;
   }
@@ -159,17 +167,19 @@
   }
   .ss-prose blockquote blockquote,
   :root[data-theme='playful'] .ss-prose blockquote blockquote {
-    padding: 0 0 0 12px;
+    padding: 0;
+    padding-inline-start: 12px;
     background: none;
     border: 0;
-    border-left: 3px solid var(--line);
+    border-inline-start: 3px solid var(--line);
     border-radius: 0;
   }
   .ss-prose blockquote.alert {
     --c: var(--accent);
-    padding: 4px 0 4px 14px;
+    padding: 4px 0;
+    padding-inline-start: 14px;
     background: none;
-    border-left: 3px solid var(--c);
+    border-inline-start: 3px solid var(--c);
     border-radius: 0;
   }
   .ss-prose blockquote.tip {

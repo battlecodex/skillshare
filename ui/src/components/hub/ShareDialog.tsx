@@ -167,7 +167,7 @@ export default function ShareDialog({
           {publishable(location) ? (
             <>
               <div className="ss-code flex items-center gap-2 !whitespace-normal !py-2.5 !pr-2.5 !pl-3">
-                <code className="min-w-0 flex-1 break-all text-ink">
+                <code dir="ltr" className="min-w-0 flex-1 break-all text-ink rtl:text-right">
                   {hubAddCommand(location, name)}
                 </code>
                 <Button variant="secondary" size="sm" onClick={() => void copy()}>

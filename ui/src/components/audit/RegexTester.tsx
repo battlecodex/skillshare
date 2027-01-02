@@ -25,6 +25,7 @@ export default function RegexTester({
         <span>Pattern</span>
         <textarea
           rows={2}
+          dir="ltr"
           className="ss-inp area font-mono !text-[12.5px]"
           value={pattern}
           onChange={(e) => onPatternChange(e.target.value)}
@@ -37,6 +38,7 @@ export default function RegexTester({
         <span>{t('auditRules.regex.testInput')}</span>
         <textarea
           rows={4}
+          dir={testInput ? 'auto' : undefined}
           className="ss-inp area font-mono !text-[12.5px]"
           value={testInput}
           onChange={(e) => setTestInput(e.target.value)}
@@ -60,7 +62,10 @@ export default function RegexTester({
                 {lm.matched && !lm.excluded ? 'Match' : lm.matched ? 'Excluded' : 'No match'}
               </span>
               {lm.matched && !lm.excluded && lm.matchStart != null && lm.matchEnd != null ? (
-                <span className="min-w-0 flex-1 truncate font-mono text-[12.5px]">
+                <span
+                  dir="ltr"
+                  className="min-w-0 flex-1 truncate rtl:text-right font-mono text-[12.5px]"
+                >
                   {lm.content.slice(0, lm.matchStart)}
                   <mark className="rounded-sm bg-ok-bg text-ok">
                     {lm.content.slice(lm.matchStart, lm.matchEnd)}
@@ -68,7 +73,10 @@ export default function RegexTester({
                   {lm.content.slice(lm.matchEnd)}
                 </span>
               ) : (
-                <span className="min-w-0 flex-1 truncate font-mono text-[12.5px] text-ink-3">
+                <span
+                  dir="ltr"
+                  className="min-w-0 flex-1 truncate rtl:text-right font-mono text-[12.5px] text-ink-3"
+                >
                   {lm.content}
                 </span>
               )}
@@ -80,7 +88,9 @@ export default function RegexTester({
       {pattern && excludePattern && (
         <div className="ss-kv">
           <span>Exclude</span>
-          <code className="font-mono text-[12.5px] break-all">{excludePattern}</code>
+          <code dir="ltr" className="font-mono text-[12.5px] break-all">
+            {excludePattern}
+          </code>
           <span>
             {t(plural('auditRules.regex.suppressed', excludedLines.length), {
               count: excludedLines.length,

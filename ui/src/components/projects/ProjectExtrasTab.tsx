@@ -65,8 +65,8 @@ export default function ProjectExtrasTab({ project }: { project: ProjectRow }) {
         />
       ) : (
         <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-4">
-            <p className="flex-1 text-[13px] text-ink-2">
+          <div className="flex flex-wrap items-center gap-4">
+            <p className="min-w-[min(100%,280px)] flex-1 text-[13px] text-ink-2">
               <MonoText
                 text={t(
                   'extras.project.intro',
@@ -74,11 +74,13 @@ export default function ProjectExtrasTab({ project }: { project: ProjectRow }) {
                 )}
               />
             </p>
-            <Button variant="secondary" size="sm" onClick={() => setMap({})}>
-              <Workflow size={14} />
-              {t('extras.map.title')}
-            </Button>
-            {add}
+            <div className="flex flex-wrap items-center gap-4">
+              <Button variant="secondary" size="sm" onClick={() => setMap({})}>
+                <Workflow size={14} />
+                {t('extras.map.title')}
+              </Button>
+              {add}
+            </div>
           </div>
           <ExtrasList
             extras={mine}

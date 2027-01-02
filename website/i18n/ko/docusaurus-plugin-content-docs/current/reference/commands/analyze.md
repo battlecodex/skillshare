@@ -82,7 +82,7 @@ skillshare analyze --fail-on error      # exit 1 when a skill has a lint error
 | `invalid-name-format` | warning | 이름은 영문 소문자 또는 밑줄로 시작해야 합니다. 두 번째 문자부터는 숫자와 하이픈도 사용할 수 있습니다 |
 | `missing-description` | error | `description` 필드가 비어 있거나 없음 |
 | `empty-body` | error | skill 본문(frontmatter 이후)이 비어 있음 |
-| `description-too-short` | warning | description이 50자 미만 |
+| `description-too-short` | warning | 설명의 가중치 합이 50 미만입니다. 한자, 히라가나, 가타카나, 한글은 글자당 3으로, 나머지는 1로 계산합니다 |
 | `description-too-long` | warning | description이 1024자 목표 제한을 초과 |
 | `description-near-limit` | warning | description이 900–1024자 사이 |
 | `body-too-long` | warning | skill 본문(front matter 이후)이 500줄을 초과함; 세부 내용은 reference 파일로 옮기세요 |

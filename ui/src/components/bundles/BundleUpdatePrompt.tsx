@@ -72,7 +72,7 @@ export default function BundleUpdatePrompt({
           </div>
         ) : (
           shown.map((item) => (
-            <pre key={item.name} className="ss-pre text-xs whitespace-pre-wrap">
+            <pre key={item.name} dir="auto" className="ss-pre text-xs whitespace-pre-wrap">
               {item.reason}
             </pre>
           ))

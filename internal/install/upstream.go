@@ -71,6 +71,13 @@ func (s *MetadataStore) SetBaseline(repoURL, branch string, skills []string) boo
 	return true
 }
 
+// addBaseline copies b into s unless s has a baseline for that source.
+func (s *MetadataStore) addBaseline(b *SourceBaseline) {
+	if s.Baseline(b.RepoURL, b.Branch) == nil {
+		s.SetBaseline(b.RepoURL, b.Branch, b.Skills)
+	}
+}
+
 // installedFrom returns the repository paths of the skills installed from
 // repoURL and branch. Tracked repositories are not part of it.
 func (s *MetadataStore) installedFrom(repoURL, branch string) map[string]bool {
@@ -247,7 +254,7 @@ func SkillPathsInTree(lsTree []byte, readIgnore func(oids map[string]string) (ma
 		var lines []string
 		for _, name := range skillIgnoreFiles {
 			if text, ok := texts[name]; ok {
-				lines = append(lines, strings.Split(text, "\n")...)
+				lines = append(lines, skillignore.FileLines(text)...)
 			}
 		}
 		if len(lines) > 0 {

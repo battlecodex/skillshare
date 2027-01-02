@@ -82,7 +82,7 @@ token 估算採用 `chars / 4` 作為近似值。
 | `invalid-name-format` | warning | 名稱必須以小寫英文字母或底線開頭，從第二個字元起也可以使用數字和連字號 |
 | `missing-description` | error | `description` 欄位為空或缺漏 |
 | `empty-body` | error | Skill 內文（frontmatter 之後）為空 |
-| `description-too-short` | warning | Description 少於 50 個字元 |
+| `description-too-short` | warning | 描述的加權長度不足 50。漢字、平假名、片假名和韓文字元各計 3，其他字元各計 1 |
 | `description-too-long` | warning | Description 超過 1024 個字元的目標上限 |
 | `description-near-limit` | warning | Description 介於 900–1024 個字元之間 |
 | `body-too-long` | warning | Skill 內文（front matter 之後）超過 500 行；請把細節移到 reference 檔案 |

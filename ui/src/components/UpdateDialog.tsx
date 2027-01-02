@@ -161,7 +161,9 @@ export default function UpdateDialog({
         <div className="ss-fld">
           <label>{t('updateDialog.terminal')}</label>
           <div className="flex items-center gap-2">
-            <code className="ss-code flex-1 !py-2">skillshare upgrade</code>
+            <code dir="ltr" className="ss-code flex-1 !py-2">
+              skillshare upgrade
+            </code>
             <Button variant="secondary" onClick={handleCopy} disabled={updating}>
               {copied ? <Check size={15} className="text-ok" /> : <Copy size={15} />}
               {t('updateDialog.copyCommand')}

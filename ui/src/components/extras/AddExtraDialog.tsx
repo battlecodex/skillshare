@@ -85,7 +85,7 @@ function PathInput({
   const t = useT();
   const bad = project !== undefined && leavesProject(draft.path);
   return (
-    <span className={`ss-inp min-w-0 flex-1 ${bad ? 'err' : ''}`}>
+    <span dir="ltr" className={`ss-inp min-w-[140px] flex-1 ${bad ? 'err' : ''}`}>
       {project !== undefined && (
         <span className="shrink-0 font-mono text-[13px] text-ink-3">{project}/</span>
       )}
@@ -374,7 +374,7 @@ export function AddExtraDialog({
         closeDisabled={saving}
       />
       <div className="db">
-        <div className="grid grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div className="ss-fld">
             <label htmlFor="extra-name">{t('extras.modal.name')}</label>
             <span className="ss-inp">
@@ -453,7 +453,7 @@ export function AddExtraDialog({
               />
             )}
             {project ? (
-              <span className="hp truncate font-mono">
+              <span dir="ltr" className="hp truncate font-mono rtl:text-right">
                 {projectSourceHint(
                   shortenHome(sharedDir),
                   project.name,
@@ -463,6 +463,7 @@ export function AddExtraDialog({
             ) : single ? null : custom ? (
               <span className="ss-inp">
                 <input
+                  dir={source ? 'ltr' : undefined}
                   value={source}
                   onChange={(e) => setSource(e.target.value)}
                   placeholder={t('extras.modal.sourcePathPlaceholder')}
@@ -471,16 +472,16 @@ export function AddExtraDialog({
                 />
               </span>
             ) : (
-              <span className="hp truncate font-mono">
+              <span dir="ltr" className="hp truncate font-mono rtl:text-right">
                 {joinFile(shortenHome(sharedDir), name.trim() || '…')}
               </span>
             )}
           </div>
           {single && (
-            <div className="ss-fld col-span-2">
+            <div className="ss-fld sm:col-span-2">
               <span className="text-[13px] font-semibold">{t('extras.modal.sourceFile')}</span>
               {/* The source file as one path: <folder> <sep> <file name>. */}
-              <div className="flex min-w-0 items-center gap-1.5">
+              <div dir="ltr" className="flex min-w-0 items-center gap-1.5">
                 {project ? null : custom ? (
                   <span className="ss-inp flex-[3]">
                     <input
@@ -552,7 +553,7 @@ export function AddExtraDialog({
             </div>
           )}
           {agents && (
-            <div className="ss-note inf col-span-2">
+            <div className="ss-note inf sm:col-span-2">
               <span className="flex-1">{t('extras.modal.agentsNote')}</span>
             </div>
           )}
@@ -561,7 +562,7 @@ export function AddExtraDialog({
         <div className="flex flex-col gap-1.5">
           <span className="text-[13px] font-semibold">{t('extras.modal.targets')}</span>
           <div className="ss-list !shadow-none">
-            <div className="ss-lh !px-3">
+            <div className="ss-lh !px-3 max-md:hidden">
               <span className="w-[30px]" />
               <span className="flex-1">{t('extras.modal.colPath')}</span>
               <span className="w-[170px]">
@@ -573,7 +574,7 @@ export function AddExtraDialog({
             </div>
             {drafts.map((d, i) => (
               <Fragment key={d.id}>
-                <div className="ss-r !min-h-[52px] !px-3 !py-1.5">
+                <div className="ss-r !min-h-[52px] flex-wrap gap-y-2 !px-3 !py-1.5">
                   {single ? (
                     <FileDraftFields
                       draft={d}
@@ -595,7 +596,7 @@ export function AddExtraDialog({
                   )}
                   <button
                     type="button"
-                    className="ss-ib shrink-0 disabled:invisible"
+                    className={`ss-ib shrink-0 disabled:invisible ${drafts.length === 1 ? 'max-md:hidden' : ''}`}
                     aria-label={t('extras.removeTarget')}
                     onClick={() => setDrafts(drafts.filter((_, j) => j !== i))}
                     disabled={saving || drafts.length === 1}
@@ -701,7 +702,7 @@ export function AddTargetRow({
   return (
     <>
       <form
-        className="ss-r !min-h-[52px] !py-1.5"
+        className="ss-r !min-h-[52px] flex-wrap gap-y-2 !py-1.5"
         onSubmit={(e) => {
           e.preventDefault();
           void add();

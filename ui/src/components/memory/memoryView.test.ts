@@ -387,6 +387,9 @@ it('finds the line an edit starts at only in the note opened, as it was read', (
     3,
   );
   expect(editLine('# Old\n\ntext\n', 'old.md', { finding: legacy })).toBeUndefined();
+  const planted = finding('suspicious_note', 'a.md', { start: 3 });
+  expect(editLine('# A\n\ntext\n', 'a.md', { finding: planted })).toBe(3);
+  expect(editLine('# A\n', 'a.md', { finding: planted })).toBeUndefined();
   // A finding with a line of another kind says nothing reliable about where to edit.
   expect(
     editLine('a\nb\n', 'ci.md', { finding: finding('replacement', 'ci.md', { start: 2 }) }),
@@ -475,6 +478,13 @@ it('puts what must never be written down first in every text for an agent, in ev
     // What the agent answers never needs the folder.
     expect(words['memory.trial.read.answer'], file).not.toContain('{root}');
   }
+});
+
+it('gives an agent paths without the marks that keep them left-to-right on screen', () => {
+  const fa = (key: string, params?: TranslationParams) => translate('fa', key, params);
+  const shown = fa('memory.trial.save.prompt', { root: '~/notes', file: 'a.md', marker: 'x' });
+  expect(shown).toContain('\u2066~/notes/a.md\u2069');
+  expect(agentPrompt(shown, fa)).not.toMatch(/[\u2066\u2069]/);
 });
 
 it('tells an agent how to find a folder that is not named', () => {

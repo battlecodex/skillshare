@@ -7,6 +7,7 @@ import { queryKeys } from '../lib/queryKeys';
 import { useT } from '../i18n';
 import Button from './Button';
 import Spinner from './Spinner';
+import { isProse } from '../lib/highlight';
 
 /** What a remote skill changed since install, each file diffed against the installed version. */
 export function LocalChanges({ relPath }: { relPath: string }) {
@@ -54,17 +55,20 @@ export default function FileDiffList({ files }: { files: LocalFileChange[] }) {
     <div className="flex flex-col gap-3">
       {files.map((f) => {
         const lines = f.diff.replace(/\n$/, '').split('\n');
+        const prose = isProse(f.path, lines[0].slice(2));
         const cut = lines.length > SHOWN_LINES && !expanded.has(f.path);
         return (
           <div key={f.path}>
             <p className="mb-1 font-mono text-[12.5px] break-all">
-              {f.path} <span className="font-sans text-ink-2">· {status[f.status]}</span>
+              <bdi dir="ltr">{f.path}</bdi>{' '}
+              <span className="font-sans text-ink-2">· {status[f.status]}</span>
             </p>
             {/* Archive changes carry hashes only, so they have no diff to show. */}
             {!f.diff ? null : f.diff.trim() === BINARY ? (
               <p className="m-0 text-[13px] text-ink-3">{t('update.preview.binary')}</p>
             ) : (
               <pre
+                dir="ltr"
                 className="ss-code !max-h-[40vh] !overflow-auto !whitespace-pre-wrap"
                 style={{ overflowWrap: 'anywhere' }}
               >
@@ -78,7 +82,8 @@ export default function FileDiffList({ files }: { files: LocalFileChange[] }) {
                       key={i}
                       className={l.startsWith('+ ') ? 'add' : l.startsWith('- ') ? 'del' : 'block'}
                     >
-                      {l || ' '}
+                      {l.slice(0, 2) || ' '}
+                      <bdi dir={prose ? 'auto' : 'ltr'}>{l.slice(2)}</bdi>
                     </span>
                   ),
                 )}
