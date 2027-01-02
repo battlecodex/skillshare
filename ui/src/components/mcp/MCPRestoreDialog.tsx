@@ -87,7 +87,11 @@ export default function MCPRestoreDialog({ backups, initialId, onClose, onRestor
                     <AgentTile target={b.target} />
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col gap-px">
-                    <span className="truncate font-mono text-[13px]" title={b.path}>
+                    <span
+                      dir="ltr"
+                      className="truncate font-mono text-[13px] rtl:text-right"
+                      title={b.path}
+                    >
                       {shortenHome(b.path)}
                     </span>
                     <span className={`text-xs ${on && conflict ? 'text-warn' : 'text-ink-3'}`}>
@@ -124,7 +128,7 @@ export default function MCPRestoreDialog({ backups, initialId, onClose, onRestor
                 <span className="flex-1">{error || preview.error?.message}</span>
               </div>
             ) : (
-              <div className="ss-code min-h-full">
+              <div dir="ltr" className="ss-code min-h-full">
                 {preview.data?.changes.map((c) => (
                   <span
                     key={c.name}

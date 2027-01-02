@@ -10,10 +10,8 @@ describe('MarkdownView', () => {
     const html = view(
       '<details><summary>More</summary>\n\nhidden\n\n</details>\n\n<script>alert(1)</script>\n<img src="x" onerror="alert(1)">',
     ).innerHTML;
-    expect([
-      html.includes('<details>'),
-      html.includes('<script'),
-      html.includes('onerror'),
-    ]).toEqual([true, false, false]);
+    expect([html.includes('<details'), html.includes('<script'), html.includes('onerror')]).toEqual(
+      [true, false, false],
+    );
   });
 });

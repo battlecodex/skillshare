@@ -54,3 +54,14 @@ t(plural('sync.changes', n), { count: n });
 - Product and command names such as `skillshare`, `skillshare ui`, Git, and CodeMirror.
 - User-owned data: file paths, skill names, repo names, branch names, commit messages, audit rule messages, and terminal output.
 - API codes such as `target.not_found`; translate the text mapped to those codes instead.
+
+## Paths in a right-to-left language
+
+Persian runs from right to left, which moves the `~`, `/` or `.` at the start of a path to its other end.
+
+- An element that shows only a path, or a field that takes one: `dir="ltr"`, plus `rtl:text-right` when it fills its line.
+- A path among other words in markup: `<bdi dir="ltr">`.
+- `t()` keeps paths in one piece by itself, both as parameters and inside a translation, with invisible marks that only right-to-left languages get. Do not write those marks into a dictionary.
+- A string built without `t()`, such as an option label: `isolatedPath(path)`.
+- A `t()` result that is copied, saved or sent: `withoutIsolates(text)`.
+- A box that shows a file or a diff: `dir="ltr"`, so numbers and marks stay on the left. Code needs nothing more. Lines that can hold prose, such as Markdown, notes or command output, each take `dir="auto"`, which also works once on a `<pre>` or a `<textarea>`. `CodeView`, `CodeEditor` and `MarkdownView` already do this.

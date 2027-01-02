@@ -402,7 +402,7 @@ function FilePanel({
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <h2 className="truncate font-mono text-[20px] font-bold">{name}</h2>
           <span className="flex min-w-0 flex-wrap gap-x-2 text-[12px] text-ink-3">
-            <span className="min-w-0 truncate font-mono" title={file.path}>
+            <span dir="ltr" className="min-w-0 truncate font-mono rtl:text-right" title={file.path}>
               {shortenHome(file.path)}
             </span>
             <span>{t('readingPath.scope.global')}</span>
@@ -515,6 +515,7 @@ function FilePanel({
                 </>
               ) : (
                 <pre
+                  dir="auto"
                   className="px-[18px] pt-3 pb-3.5 font-mono text-[12.5px] leading-[1.7] whitespace-pre-wrap text-ink"
                   style={{ overflowWrap: 'anywhere' }}
                 >

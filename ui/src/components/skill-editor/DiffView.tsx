@@ -90,7 +90,7 @@ export default function DiffView({ oldText, newText, saving, onConfirm, onCancel
         })}
       />
       <div className="db">
-        <div className="ss-code !overflow-auto max-h-[60vh]">
+        <div dir="ltr" className="ss-code !overflow-auto max-h-[60vh]">
           <div className="min-w-max">
             {ops.map((op, i) => {
               if (!near[i])
@@ -104,11 +104,19 @@ export default function DiffView({ oldText, newText, saving, onConfirm, onCancel
                   {op.t === 'eq' && (
                     <span className="block">
                       {'  '}
-                      {op.a}
+                      <bdi>{op.a}</bdi>
                     </span>
                   )}
-                  {op.t === 'del' && <span className="del">- {op.a}</span>}
-                  {op.t === 'ins' && <span className="add">+ {op.b}</span>}
+                  {op.t === 'del' && (
+                    <span className="del">
+                      - <bdi>{op.a}</bdi>
+                    </span>
+                  )}
+                  {op.t === 'ins' && (
+                    <span className="add">
+                      + <bdi>{op.b}</bdi>
+                    </span>
+                  )}
                 </Fragment>
               );
             })}

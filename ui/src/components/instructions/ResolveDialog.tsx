@@ -15,6 +15,7 @@ import {
   instructionsErrorMessage,
   readerUse,
 } from './instructionsView';
+import DiffText from './DiffText';
 
 /** Unchanged lines shown around each change. */
 const CONTEXT = 3;
@@ -81,7 +82,10 @@ export default function ResolveDialog({
     return (
       <div className="ss-list !shadow-none">
         <div className="ss-lh !normal-case">
-          <span className="min-w-0 flex-1 font-mono text-[12.5px] [overflow-wrap:anywhere] text-ink">
+          <span
+            dir="ltr"
+            className="min-w-0 flex-1 font-mono text-[12.5px] [overflow-wrap:anywhere] text-ink rtl:text-right"
+          >
             {shortenHome(action === 'collect' ? path : target ? target.path : location.file)}
           </span>
           <span className="shrink-0 font-mono text-[12px]">
@@ -89,14 +93,14 @@ export default function ResolveDialog({
             <span className="text-bad">−{count('del')}</span>
           </span>
         </div>
-        <pre className="ss-code !max-h-[340px] !overflow-auto !rounded-none !border-0 !whitespace-pre-wrap [overflow-wrap:anywhere]">
+        <pre
+          dir="ltr"
+          className="ss-code !max-h-[340px] !overflow-auto !rounded-none !border-0 !whitespace-pre-wrap [overflow-wrap:anywhere]"
+        >
           {lines.map((l, i) => (
             <Fragment key={i}>
               {near(i) ? (
-                <span className={l.kind === 'same' ? 'block' : l.kind}>
-                  {l.kind === 'add' ? '+ ' : l.kind === 'del' ? '− ' : '  '}
-                  {l.text || ' '}
-                </span>
+                <DiffText line={l} />
               ) : (
                 (i === 0 || near(i - 1)) && <span className="block text-ink-3">⋯</span>
               )}

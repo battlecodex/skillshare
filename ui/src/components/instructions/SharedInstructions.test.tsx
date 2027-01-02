@@ -121,7 +121,9 @@ describe('Other locations', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Keep the edit' }));
     // What the shared file gains is on screen before it is written.
-    expect(await screen.findByText(/^\+ Edited by hand/)).toBeInTheDocument();
+    expect((await screen.findByText(/^Edited by hand/)).closest('.add')).toHaveTextContent(
+      '+ Edited by hand',
+    );
     await userEvent.click(
       within(await screen.findByRole('dialog', { name: /personal/ })).getByRole('button', {
         name: 'Collect into personal',
@@ -426,7 +428,9 @@ describe('Choosing who reads a file', () => {
       drift: false,
     });
     await userEvent.click(screen.getAllByRole('button', { name: 'Keep the edit' }).at(-1)!);
-    expect(await screen.findByText(/^\+ Second edit/)).toBeInTheDocument();
+    expect((await screen.findByText(/^Second edit/)).closest('.add')).toHaveTextContent(
+      '+ Second edit',
+    );
   });
 
   it('shows that only the line end at the end of the file differs', async () => {

@@ -16,7 +16,15 @@ import ScrollList, { MoreBelow } from '../ScrollList';
 import SegmentedControl from '../SegmentedControl';
 import Tooltip from '../Tooltip';
 import Wire from '../Wire';
-import { SEARCH_PAST, extrasMap, linksOf, mapHeight, mapLayout, neighbor } from './extrasMap';
+import {
+  SEARCH_PAST,
+  extrasMap,
+  linksOf,
+  mapHeight,
+  mapLayout,
+  mapWidth,
+  neighbor,
+} from './extrasMap';
 import type { MapBox, MapItem, MapLink, MapSide } from './extrasMap';
 
 // The width the picture has in a full-size dialog, until it is measured.
@@ -105,7 +113,9 @@ export default function ExtrasMapDialog({
   // Set when a pick takes the focused card away: the focus then goes to the picked row.
   const refocus = useRef(false);
   const wanted = mapHeight(map);
-  const width = stageWidth || WIDTH;
+  const room = stageWidth || WIDTH;
+  const width = focus ? mapWidth(map, focus.id, room) : room;
+  const sideways = width > room;
   const view = viewHeight || wanted;
 
   useEffect(() => {
@@ -125,6 +135,12 @@ export default function ExtrasMapDialog({
     if (refocus.current) row?.focus();
     refocus.current = false;
   }, [focusId]);
+  // A picture wider than its box opens on the picked item: an extra is on the left, a target on the right.
+  const side = focus?.side;
+  useEffect(() => {
+    const box = scroller.current;
+    if (sideways) box?.scrollTo?.({ left: side === 'extra' ? -box.scrollWidth : box.scrollWidth });
+  }, [focusId, side, sideways]);
 
   if (!focus) return null;
   const { depth, boxes } = mapLayout(map, focus.id, width, view);
@@ -289,14 +305,21 @@ export default function ExtrasMapDialog({
             className={`s text-[11.5px] leading-[17px] ${gone ? 'text-bad' : 'text-ink-3'} ${item.side === 'target' ? 'font-mono' : ''}`}
             style={{ left: nameX, right: 12, top: h / 2 + 1 - up }}
           >
-            <span className="block truncate">
+            <span
+              dir={item.side === 'extra' || (more > 0 && !two) ? undefined : 'ltr'}
+              className="block truncate rtl:text-right"
+            >
               {item.side === 'extra'
                 ? files(item)
                 : more > 0 && !two
                   ? t(plural('extras.map.more', more), { path, count: more })
                   : path}
             </span>
-            {two && <span className="block truncate">{link?.paths[1]}</span>}
+            {two && (
+              <span dir="ltr" className="block truncate rtl:text-right">
+                {link?.paths[1]}
+              </span>
+            )}
           </span>
         )}
         {box.main && (
@@ -353,8 +376,8 @@ export default function ExtrasMapDialog({
           </span>
         )}
       </DialogHeader>
-      <div className="flex min-h-0" style={{ height: wanted }}>
-        <div className="flex w-[264px] shrink-0 flex-col [border-right:var(--sep)]">
+      <div className="flex min-h-0 max-lg:flex-col" style={{ height: wanted }}>
+        <div className="flex shrink-0 flex-col max-lg:max-h-[200px] max-lg:[border-bottom:var(--sep)] lg:w-[264px] lg:[border-right:var(--sep)]">
           <div className="flex flex-col gap-2 p-3 pb-2">
             <SegmentedControl
               className="!flex !flex-nowrap *:flex-1"
@@ -459,8 +482,10 @@ export default function ExtrasMapDialog({
           <div ref={viewRef} className="pointer-events-none absolute inset-0" />
           <div
             ref={scroller}
-            className="absolute inset-0 overflow-y-auto overflow-x-hidden"
+            className={`absolute inset-0 overflow-y-auto ${sideways ? 'overflow-x-auto' : 'overflow-x-hidden'}`}
             onScroll={(e) => {
+              // Sideways only: the lines do not change.
+              if (e.currentTarget.scrollTop === scroll) return;
               setMoving(false);
               setLeaving((boxes) => (boxes.length > 0 ? [] : boxes));
               setScroll(e.currentTarget.scrollTop);
@@ -469,7 +494,7 @@ export default function ExtrasMapDialog({
             <div
               key={round}
               className={`relative ${moving ? 'moving' : ''}`}
-              style={{ height: depth }}
+              style={{ height: depth, width: sideways ? width : undefined }}
             >
               {/* The plain lines on top of the dashed ones where they run together. */}
               {[...lines]

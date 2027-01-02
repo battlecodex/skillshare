@@ -1,6 +1,7 @@
 package install
 
 import (
+	"reflect"
 	"testing"
 )
 
@@ -2067,5 +2068,78 @@ func TestSource_GitHubAPIBase(t *testing.T) {
 				t.Errorf("GitHubAPIBase() = %q, want %q", got, tt.want)
 			}
 		})
+	}
+}
+
+func TestWithSubdir_BuildsParseableSource(t *testing.T) {
+	for _, tt := range []struct {
+		repo, subdir, wantRaw, wantSubdir string
+	}{
+		{"https://github.com/fork/skills", "skills/pdf", "https://github.com/fork/skills/skills/pdf", "skills/pdf"},
+		{"https://github.com/fork/skills.git", "skills/pdf", "https://github.com/fork/skills.git/skills/pdf", "skills/pdf"},
+		{"file:///tmp/fork", "skills/pdf", "file:///tmp/fork//skills/pdf", "skills/pdf"},
+	} {
+		repo, err := ParseSource(tt.repo)
+		if err != nil {
+			t.Fatalf("ParseSource(%q): %v", tt.repo, err)
+		}
+		source, err := WithSubdir(repo, tt.subdir, ParseOptions{})
+		if err != nil {
+			t.Fatalf("WithSubdir(%q, %q): %v", tt.repo, tt.subdir, err)
+		}
+		if source.Raw != tt.wantRaw || source.Subdir != tt.wantSubdir {
+			t.Errorf("WithSubdir(%q, %q) = raw %q subdir %q, want raw %q subdir %q", tt.repo, tt.subdir, source.Raw, source.Subdir, tt.wantRaw, tt.wantSubdir)
+		}
+	}
+}
+
+func TestWithSubdir_KeepsASourceThatNamesItsOwnPath(t *testing.T) {
+	repo, err := ParseSource("https://github.com/fork/skills")
+	if err != nil {
+		t.Fatal(err)
+	}
+	source, err := WithSubdir(repo, "", ParseOptions{})
+	if err != nil || source != repo {
+		t.Fatalf("empty subdir: got %v, %v; want the source unchanged", source, err)
+	}
+	named, err := ParseSource("https://github.com/fork/skills/tools/pdf")
+	if err != nil {
+		t.Fatal(err)
+	}
+	source, err = WithSubdir(named, "skills/pdf", ParseOptions{})
+	if err != nil || source != named {
+		t.Fatalf("named path: got %v, %v; want the source unchanged", source, err)
+	}
+}
+
+func TestParseSource_GitHubBrowserDisplaySuffix(t *testing.T) {
+	const repo = "https://github.com/acme/skills"
+	for _, tc := range []struct{ link, clean string }{
+		{repo + "?tab=readme-ov-file", repo},
+		{repo + "#readme", repo},
+		{repo + "/?tab=readme-ov-file#readme", repo + "/"},
+		{repo + "/tree/release/v1/skills/one?plain=1", repo + "/tree/release/v1/skills/one"},
+		{repo + "/blob/v1/skills/one/SKILL.md?plain=1", repo + "/blob/v1/skills/one/SKILL.md"},
+		{repo + "/tree/main/part%23one%3Ftwo?plain=1", repo + "/tree/main/part%23one%3Ftwo"},
+	} {
+		got, err := ParseSource(tc.link)
+		want, wantErr := ParseSource(tc.clean)
+		if err != nil || wantErr != nil || !reflect.DeepEqual(got, want) {
+			t.Errorf("ParseSource(%q) = %+v (%v), want %+v (%v)", tc.link, got, err, want, wantErr)
+		}
+	}
+	// Archive queries and member selectors, unrelated parameters, and literal
+	// paths aren't GitHub page display settings.
+	for _, input := range []string{
+		repo + "/releases/download/v1/pack.zip?plain=1#skill=skills/one",
+		repo + "/tree/main/foo?plain=1&ref=other",
+		repo + "/tree/main/foo?plain=1#other",
+		"https://gitlab.com/acme/skills/-/tree/main/foo?ref_type=heads",
+		"file:///tmp/skills?plain=1", "./foo#readme",
+	} {
+		got, err := ParseSource(input)
+		if err != nil || got.Raw != input {
+			t.Errorf("ParseSource(%q) = %+v (%v), want original source", input, got, err)
+		}
 	}
 }

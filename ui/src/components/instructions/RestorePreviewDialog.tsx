@@ -5,11 +5,12 @@ import Button from '../Button';
 import DialogHeader from '../DialogHeader';
 import DialogShell from '../DialogShell';
 import Spinner from '../Spinner';
-import { useT, plural } from '../../i18n';
+import { isolatedPath, useT, plural } from '../../i18n';
 import { shortenHome } from '../../lib/paths';
 import { queryKeys } from '../../lib/queryKeys';
 import { instructionsErrorMessage, formatSize, lineCount, lineDiff } from './instructionsView';
 import Tabs, { TabButton } from '../Tabs';
+import DiffText from './DiffText';
 
 /** Removing one other location: shows what its file goes back to before taking the shared file off it. */
 export default function RestorePreviewDialog({
@@ -81,7 +82,9 @@ export default function RestorePreviewDialog({
         ) : data.kind === 'link' ? (
           <p className="text-[13px]">
             {t('instructions.restorePreview.link')}{' '}
-            <span className="font-mono">{shortenHome(data.link_to ?? '')}</span>
+            <span dir="ltr" className="font-mono">
+              {shortenHome(data.link_to ?? '')}
+            </span>
           </p>
         ) : (
           <>
@@ -100,11 +103,12 @@ export default function RestorePreviewDialog({
                         lines: lineCount(data.content),
                         size: formatSize(new TextEncoder().encode(data.content).length),
                       })
-                    : shortenHome(data.path)}
+                    : isolatedPath(shortenHome(data.path))}
                 </span>
               </div>
               {tab === 'content' ? (
                 <pre
+                  dir="ltr"
                   className="ss-code !max-h-[320px] !overflow-auto !rounded-none !border-0 !whitespace-pre-wrap"
                   style={{ overflowWrap: 'anywhere' }}
                 >
@@ -112,20 +116,20 @@ export default function RestorePreviewDialog({
                   {lines.map((l, i) => (
                     <span key={i} className="flex">
                       <span className="ln w-6 shrink-0 text-right">{i + 1}</span>
-                      <span className="min-w-0 flex-1">{l || ' '}</span>
+                      <span dir="auto" className="min-w-0 flex-1">
+                        {l || ' '}
+                      </span>
                     </span>
                   ))}
                 </pre>
               ) : (
                 <pre
+                  dir="ltr"
                   className="ss-code !max-h-[320px] !overflow-auto !rounded-none !border-0 !whitespace-pre-wrap"
                   style={{ overflowWrap: 'anywhere' }}
                 >
                   {lineDiff(data.current, data.content).map((l, i) => (
-                    <span key={i} className={l.kind === 'same' ? 'block' : l.kind}>
-                      {l.kind === 'add' ? '+ ' : l.kind === 'del' ? '− ' : '  '}
-                      {l.text || ' '}
-                    </span>
+                    <DiffText key={i} line={l} />
                   ))}
                 </pre>
               )}

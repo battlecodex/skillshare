@@ -179,7 +179,7 @@ func updateTrackedRepo(uc *updateContext, repoName string) (out updateResult, up
 		return updateResult{skipped: 1, items: []updateJSONItem{repoConflictItem(repoName, conflict)}}, err
 	case errors.As(err, &opErr):
 		msg := opErr.Error()
-		if !uc.opts.force && opErr.Stage != update.StageFolders && !errors.Is(err, install.ErrLinkOutside) && !errors.Is(err, install.ErrLoginRefused) {
+		if !uc.opts.force && opErr.Stage != update.StageFolders && opErr.Stage != update.StageBranch && !errors.Is(err, install.ErrLinkOutside) && !errors.Is(err, install.ErrLoginRefused) {
 			msg += " (try --force)"
 		}
 		printUpdateRow(ui.MarkFail, repoName, msg, 0)
@@ -317,6 +317,9 @@ func updateRegularSkill(uc *updateContext, skillName string) (updateResult, erro
 	result, err := install.Install(source, skillPath, installOpts)
 	if err != nil {
 		spinner.Stop()
+		if result != nil {
+			uc.noteNewUpstream(result.NewUpstream) // before a prune drops the baseline
+		}
 
 		var conflict *install.MergeConflictError
 		if errors.As(err, &conflict) {
@@ -539,10 +542,12 @@ func updateSkillFromMeta(uc *updateContext, skillPath string, cachedMeta *instal
 		opts.MergeBase = meta
 	}
 	result, err := install.Install(source, skillPath, opts)
+	if result != nil {
+		uc.noteNewUpstream(result.NewUpstream)
+	}
 	if err != nil {
 		return false, nil, err
 	}
-	uc.noteNewUpstream(result.NewUpstream)
 
 	return true, result, nil
 }

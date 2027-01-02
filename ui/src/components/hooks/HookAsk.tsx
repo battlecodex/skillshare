@@ -94,7 +94,12 @@ export default function HookAsk({ ask, setAsk, keys, accounts, prompt, got, when
             {t(copied ? 'hooks.compose.ask.copied' : 'hooks.compose.ask.copy')}
           </Button>
         </div>
-        <pre className="hc-prompt" tabIndex={0} aria-label={t('hooks.compose.ask.promptLabel')}>
+        <pre
+          dir="auto"
+          className="hc-prompt"
+          tabIndex={0}
+          aria-label={t('hooks.compose.ask.promptLabel')}
+        >
           {prompt}
         </pre>
       </div>
@@ -130,7 +135,7 @@ export default function HookAsk({ ask, setAsk, keys, accounts, prompt, got, when
                   <b>{t('hooks.compose.ask.script')}</b>
                   <span>
                     <code>{f.name}</code>
-                    <pre>{f.content}</pre>
+                    <pre dir="ltr">{f.content}</pre>
                   </span>
                 </div>
               ))}

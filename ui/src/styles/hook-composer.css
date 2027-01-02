@@ -8,7 +8,9 @@
     }
   }
   /* Commands and paths keep their own direction on a right-to-left page. */
-  [dir='rtl'] :is(.hc, .hb-side, .hw-list) :is(code, pre, .font-mono, .cm-editor) {
+  [dir='rtl']
+    :is(.hc, .hb-side, .hw-list)
+    :is(code, pre:not([dir='auto']), .font-mono, .cm-editor) {
     direction: ltr;
     unicode-bidi: isolate;
   }

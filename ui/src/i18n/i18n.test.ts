@@ -63,6 +63,12 @@ describe('i18n dictionaries', () => {
     }
   });
 
+  // An English plural ending passed as a value shows up in every language.
+  it('leaves no plural ending to a placeholder', () => {
+    for (const [key, english] of Object.entries(messagesByLocale.en))
+      expect(placeholders(english), key).not.toContain('s');
+  });
+
   // Memory metadata lives in the frontmatter. A quote marker named here would send people, and the
   // agents that get the copied prompts, back to a format that is ordinary text.
   it('names no quote marker for memory metadata in any locale', () => {
@@ -93,6 +99,23 @@ describe('i18n dictionaries', () => {
   it('falls back to English or the provided fallback', () => {
     expect(translate('zh-TW', 'theme.settings')).toBe('主題');
     expect(translate('zh-TW', 'missing.key', undefined, 'Fallback')).toBe('Fallback');
+  });
+
+  it('keeps a path in one piece in a right-to-left sentence', () => {
+    const path = '~/work/پروژه/.claude';
+    expect(translate('fa', 'extras.toast.targetAdded', { path })).toContain(`\u2066${path}\u2069`);
+    expect(translate('fa', 'extras.project.emptyDescription')).toContain(
+      '\u2066.cursor/rules\u2069',
+    );
+  });
+
+  it('marks nothing but paths, and nothing in a left-to-right language', () => {
+    const marks = /[\u2066\u2069]/;
+    expect(translate('fa', 'extras.toast.targetAdded', { path: 'docs' })).not.toMatch(marks);
+    expect(translate('fa', 'resources.groupTargets.count', { on: 1, total: 2 })).not.toMatch(marks);
+    expect(translate('fa', 'newSkill.category.cicd.label')).not.toMatch(marks);
+    expect(translate('en', 'extras.toast.targetAdded', { path: '~/a' })).not.toMatch(marks);
+    expect(translate('en', 'extras.project.emptyDescription')).not.toMatch(marks);
   });
 
   it('localizes resource, extra, and Kilo project status copy', () => {

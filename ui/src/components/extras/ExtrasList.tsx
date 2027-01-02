@@ -64,7 +64,7 @@ function TargetTags({ target, total }: { target: ExtraTarget; total: number }) {
   const t = useT();
   const filtered = (target.include?.length ?? 0) + (target.exclude?.length ?? 0) > 0;
   return (
-    <span className="flex w-[210px] shrink-0 items-center gap-1.5">
+    <span className="flex min-w-0 flex-wrap items-center gap-1.5 @2xl:w-[210px] @2xl:shrink-0 @2xl:flex-nowrap">
       {target.extension && (
         <span className="ss-tag">
           <Puzzle size={11} />
@@ -395,7 +395,7 @@ export default function ExtrasList({
 
   return (
     <>
-      <div className="ss-list">
+      <div className="ss-list @container">
         {extras.map((extra) => (
           <div key={extra.name} className="contents">
             <div className="ss-gh !min-h-12">
@@ -417,7 +417,8 @@ export default function ExtrasList({
                 {extra.file ? (
                   <>
                     <span
-                      className="min-w-0 truncate font-mono text-ink-3"
+                      dir="ltr"
+                      className="min-w-0 truncate font-mono text-ink-3 rtl:text-right"
                       title={joinFile(extra.source_dir, extra.file)}
                     >
                       {joinFile(shortenHome(extra.source_dir), '')}
@@ -430,7 +431,8 @@ export default function ExtrasList({
                 ) : (
                   <>
                     <span
-                      className="min-w-0 truncate font-mono text-ink-3"
+                      dir="ltr"
+                      className="min-w-0 truncate font-mono text-ink-3 rtl:text-right"
                       title={extra.source_dir}
                     >
                       {shortenHome(extra.source_dir)}
@@ -454,9 +456,16 @@ export default function ExtrasList({
               const status = EXTRA_STATUS[tg.status];
               const dest = extra.file ? joinFile(tg.path, tg.as || extra.file) : tg.path;
               return (
-                <div key={tg.path} className="ss-r !min-h-[46px]">
+                <div
+                  key={tg.path}
+                  className="ss-r !min-h-[46px] flex-wrap gap-y-1.5 @2xl:flex-nowrap"
+                >
                   <TargetMark path={tg.path} known={known} />
-                  <span className="min-w-0 flex-1 truncate font-mono text-[13px]" title={dest}>
+                  <span
+                    dir="ltr"
+                    className="min-w-0 flex-1 truncate font-mono text-[13px] rtl:text-right"
+                    title={dest}
+                  >
                     {onProjectPage ? (
                       <>
                         <span className="text-ink-3">{extra.project}/</span>
@@ -468,10 +477,13 @@ export default function ExtrasList({
                       shortenHome(dest)
                     )}
                   </span>
-                  <TargetTags target={tg} total={extra.file_count} />
-                  <span className="w-[120px] shrink-0">
-                    <span className={`ss-st ${status?.tone ?? ''}`}>
-                      {status ? t(status.labelKey) : tg.status}
+                  {/* Narrow: a second line under the path. */}
+                  <span className="order-last flex w-full flex-wrap items-center gap-x-3 gap-y-1.5 ps-[42px] @2xl:order-none @2xl:w-auto @2xl:flex-nowrap @2xl:ps-0">
+                    <TargetTags target={tg} total={extra.file_count} />
+                    <span className="shrink-0 @2xl:w-[120px]">
+                      <span className={`ss-st ${status?.tone ?? ''}`}>
+                        {status ? t(status.labelKey) : tg.status}
+                      </span>
                     </span>
                   </span>
                   {extra.project && !onProjectPage ? (

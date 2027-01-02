@@ -345,6 +345,7 @@ export default function SkillEditor({
               // so both grow together and the outer box is the only scroller
               <div
                 ref={scrollRef}
+                dir="ltr"
                 className="ss-code ss-ed min-h-0 !overflow-auto !p-0"
                 onScroll={() => syncScroll('ed')}
               >
@@ -357,12 +358,15 @@ export default function SkillEditor({
                         style={{ gridTemplateColumns: `${gutter} minmax(0,1fr)` }}
                       >
                         <span className="ln !mr-0 pl-4 pr-3.5 text-right">{i + 1}</span>
-                        <span className="whitespace-pre-wrap [overflow-wrap:anywhere]">{node}</span>
+                        <span dir="auto" className="whitespace-pre-wrap [overflow-wrap:anywhere]">
+                          {node}
+                        </span>
                       </div>
                     ))}
                   </div>
                   <textarea
                     ref={textareaRef}
+                    dir="auto"
                     aria-label={t('skillEditor.body')}
                     value={body}
                     spellCheck={false}

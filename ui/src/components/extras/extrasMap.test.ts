@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { AvailableTarget, Extra, ExtraTarget } from '../../api/client';
-import { extrasMap, mapHeight, mapLayout, neighbor } from './extrasMap';
+import { extrasMap, mapHeight, mapLayout, mapWidth, neighbor } from './extrasMap';
 import type { ExtrasMap } from './extrasMap';
 
 const known = [
@@ -174,6 +174,11 @@ describe('mapLayout', () => {
     const [target] = map.targets;
     for (const focus of ['e:rules', target.id])
       expect(at(focus, 'e:rules')).toBeLessThan(at(focus, target.id));
+  });
+
+  it('widens the picture past a narrow box only when there are lines to draw', () => {
+    const map = wide(1);
+    expect(['e:rules', 'e:alone'].map((focus) => mapWidth(map, focus, 328))).toEqual([700, 328]);
   });
 
   it('puts an extra without targets in the middle', () => {

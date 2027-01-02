@@ -45,6 +45,7 @@ export default function SyncError({ error }: { error: string }) {
                 />
               </div>
               <pre
+                dir="auto"
                 className="max-h-64 overflow-auto whitespace-pre-wrap break-words"
                 tabIndex={0}
                 aria-label={t('sync.error.showDetails')}

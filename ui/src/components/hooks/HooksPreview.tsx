@@ -45,13 +45,14 @@ export function FileDiff({
   return (
     <div
       role="region"
+      dir="ltr"
       className="border-t border-line py-1.5 font-mono text-[12px] leading-[1.7]"
       aria-label={total > 1 ? `${label} (${index + 1}/${total})` : label}
     >
       {lines.map((line, i) => {
         if ('skip' in line)
           return (
-            <div key={i} className="px-3.5 text-ink-3">
+            <div key={i} dir="auto" className="px-3.5 text-ink-3">
               {t('hooks.preview.folded', { count: String(line.skip) })}
             </div>
           );
@@ -176,7 +177,8 @@ export default function HooksPreview({
                   <span className="min-w-0 truncate font-mono text-[13px]">{single.name}</span>
                 )}
                 <span
-                  className="min-w-0 flex-1 truncate font-mono text-xs text-ink-3"
+                  dir="ltr"
+                  className="min-w-0 flex-1 truncate font-mono text-xs text-ink-3 rtl:text-right"
                   title={file.path}
                 >
                   {shortenHome(file.path)}

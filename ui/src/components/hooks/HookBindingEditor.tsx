@@ -222,7 +222,10 @@ function CommandCards({
                   <span className="shrink-0 font-mono text-xs text-ink-2">{r.matcher}</span>
                 )}
                 {!on && (
-                  <span className="min-w-0 flex-1 truncate font-mono text-xs text-ink-3">
+                  <span
+                    dir="ltr"
+                    className="min-w-0 flex-1 truncate font-mono text-xs text-ink-3 rtl:text-right"
+                  >
                     {commandSummary(r.command)}
                   </span>
                 )}
@@ -335,6 +338,7 @@ function CommandCards({
                     <>
                       <CodeEditor
                         value={r.command}
+                        lang="shell"
                         onChange={(command) => patch(r.id, { command })}
                         ariaLabel={`${t('hooks.command')} ${i + 1}`}
                         placeholder={commandPlaceholder(agent)}
@@ -413,6 +417,7 @@ function ScriptFiles({
               </div>
               <CodeEditor
                 value={f.content}
+                lang="shell"
                 onChange={(content) => patch(f.id, { content })}
                 ariaLabel={`${t('hooks.fileContent')} ${i + 1}`}
                 disabled={disabled}

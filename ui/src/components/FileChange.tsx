@@ -31,7 +31,7 @@ function Lines({ before, after, mark }: Pick<FileChangeProps, 'before' | 'after'
     box.scrollTop = Math.max(0, box.scrollTop + top - LEAD);
   }, [before, after, mark]);
   return (
-    <div ref={ref} className="ss-diff" dir="auto">
+    <div ref={ref} className="ss-diff" dir="ltr">
       {lines.map((l, i) => (
         <div
           key={i}
@@ -39,7 +39,7 @@ function Lines({ before, after, mark }: Pick<FileChangeProps, 'before' | 'after'
           data-mark={i + 1 === mark ? '' : undefined}
         >
           <span aria-hidden="true">{l.kind === 'add' ? '+' : l.kind === 'del' ? '−' : ''}</span>
-          <span>{l.text || ' '}</span>
+          <span dir="auto">{l.text || ' '}</span>
         </div>
       ))}
     </div>
@@ -51,7 +51,10 @@ export function FilePane({ path, before, after, note, mark }: FileChangeProps) {
   return (
     <>
       <div className="sticky top-0 z-1 flex flex-wrap items-center gap-2 bg-sunken px-[18px] py-[11px] [border-bottom:var(--sep)]">
-        <b className="min-w-0 flex-[1_1_160px] font-mono text-[12.5px] [overflow-wrap:anywhere]">
+        <b
+          dir="ltr"
+          className="min-w-0 flex-[1_1_160px] font-mono text-[12.5px] [overflow-wrap:anywhere] rtl:text-right"
+        >
           {/* Short of room, it breaks between folders, not inside the file's name. */}
           {shortenHome(path)
             .split('/')
@@ -79,7 +82,8 @@ export default function FileChange({ path, before, after, note }: FileChangeProp
     <div className="ss-list !shadow-none">
       <div className="ss-lh !normal-case">
         <span
-          className="min-w-0 flex-1 truncate font-mono text-[12.5px] font-semibold text-ink"
+          dir="ltr"
+          className="min-w-0 flex-1 truncate font-mono text-[12.5px] font-semibold text-ink rtl:text-right"
           title={path}
         >
           {shortenHome(path)}

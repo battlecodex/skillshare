@@ -13,7 +13,7 @@ import { useT } from '../i18n';
 import SegmentedControl from './SegmentedControl';
 
 const base: Components = {
-  p: ({ children }) => <p>{highlightArgs(children)}</p>,
+  p: ({ children, dir }) => <p dir={dir}>{highlightArgs(children)}</p>,
   li: ({ children, className, id }) => (
     <li className={className} id={id}>
       {highlightArgs(children)}
@@ -30,8 +30,12 @@ const base: Components = {
     );
     return (
       <div className="ss-pre">
-        {lang && <span className="lang">{lang}</span>}
-        <pre>
+        {lang && (
+          <span dir="ltr" className="lang">
+            {lang}
+          </span>
+        )}
+        <pre dir={lang ? 'ltr' : 'auto'}>
           <code>
             {lines.map((l, i) => (
               <Fragment key={i}>
@@ -55,6 +59,7 @@ const base: Components = {
   // Short inline code such as -g or --force never splits at its hyphen; long paths still wrap.
   code: ({ className, children }) => (
     <code
+      dir="auto"
       className={
         typeof children === 'string' && children.length <= 24 ? `${className ?? ''} nw` : className
       }
@@ -62,8 +67,8 @@ const base: Components = {
       {children}
     </code>
   ),
-  table: ({ children }) => (
-    <div className="ss-tbl">
+  table: ({ children, dir }) => (
+    <div className="ss-tbl" dir={dir}>
       <table>{children}</table>
     </div>
   ),
@@ -71,13 +76,13 @@ const base: Components = {
     const kind = (props as Record<string, unknown>)['data-alert'] as
       | keyof typeof ALERTS
       | undefined;
-    if (!kind) return <blockquote>{children}</blockquote>;
+    if (!kind) return <blockquote dir={props.dir}>{children}</blockquote>;
     const Icon = ALERTS[kind];
     return (
-      <blockquote className={`alert ${kind}`}>
+      <blockquote dir={props.dir} className={`alert ${kind}`}>
         <p className="alert-title">
           <Icon size={15} aria-hidden="true" />
-          {kind[0].toUpperCase() + kind.slice(1)}
+          <bdi>{kind[0].toUpperCase() + kind.slice(1)}</bdi>
         </p>
         {children}
       </blockquote>
@@ -210,6 +215,19 @@ function rehypeLocalLinks() {
   return visit;
 }
 
+/** Each block runs the way its first letter does: a file can be in another language than the page. */
+function rehypeDirections() {
+  return (root: HNode) => {
+    // The footnotes start with a hidden English heading, so their direction comes from the notes.
+    const blocks = (root.children ?? []).flatMap((node) =>
+      node.tagName === 'section' && 'dataFootnotes' in (node.properties ?? {})
+        ? (node.children ?? [])
+        : [node],
+    );
+    for (const node of blocks) if (node.type === 'element') (node.properties ??= {}).dir ??= 'auto';
+  };
+}
+
 interface Props {
   children: string;
   components?: Components;
@@ -232,6 +250,7 @@ const rehypePlugins = [
   [rehypeSanitize, schema],
   rehypeAlerts,
   rehypeLocalLinks,
+  rehypeDirections,
 ] as PluggableList;
 // A single ~ is left for ~sub~, as markdown-it reads it; ~~strike~~ still works.
 const remarkPlugins = [
@@ -265,13 +284,13 @@ export default function MarkdownView({
       {head
         ? head(rows, raw)
         : rows.length > 0 && (
-            <div className="ss-tbl fm">
+            <div className="ss-tbl fm" dir="auto">
               <table>
                 <tbody>
                   {rows.map(([k, v]) => (
                     <tr key={k}>
                       <th>{k}</th>
-                      <td>{v}</td>
+                      <td dir="auto">{v}</td>
                     </tr>
                   ))}
                 </tbody>

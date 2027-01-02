@@ -4,7 +4,7 @@ import { Bot, CircleX, Package, Puzzle, Trash2, Undo2 } from 'lucide-react';
 import { api } from '../api/client';
 import type { Skill, TrashedSkill } from '../api/client';
 import { queryKeys, staleTimes } from '../lib/queryKeys';
-import { formatRelativeTime, useI18n, useT, type Locale } from '../i18n';
+import { formatRelativeTime, plural, useI18n, useT, type Locale } from '../i18n';
 import Button from '../components/Button';
 import ConfirmDialog from '../components/ConfirmDialog';
 import EmptyState from '../components/EmptyState';
@@ -80,10 +80,7 @@ export default function TrashPage({ kind }: { kind: Skill['kind'] }) {
     setEmptying(true);
     try {
       const res = await api.emptyTrash(kind);
-      toast(
-        t('trash.toast.emptied', { count: res.removed, s: res.removed !== 1 ? 's' : '' }),
-        'success',
-      );
+      toast(t(plural('trash.toast.emptied', res.removed), { count: res.removed }), 'success');
       refresh();
     } catch (e) {
       toast((e as Error).message, 'error');
@@ -205,10 +202,7 @@ export default function TrashPage({ kind }: { kind: Skill['kind'] }) {
       <ConfirmDialog
         open={emptyOpen}
         title={t('trash.confirm.empty.title')}
-        message={t('trash.confirm.empty.message', {
-          count: items.length,
-          s: items.length !== 1 ? 's' : '',
-        })}
+        message={t(plural('trash.confirm.empty.message', items.length), { count: items.length })}
         confirmText={t('trash.confirm.empty.confirmText')}
         variant="danger"
         loading={emptying}
