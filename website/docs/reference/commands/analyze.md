@@ -80,6 +80,7 @@ In addition to token analysis, `analyze` runs a built-in lint engine against eve
 | Rule | Severity | What it checks |
 |------|----------|----------------|
 | `missing-name` | error | `name` field is empty or missing |
+| `invalid-name-format` | warning | The name must start with a lowercase ASCII letter or underscore. Remaining characters may also include digits and hyphens |
 | `missing-description` | error | `description` field is empty or missing |
 | `empty-body` | error | Skill body (after frontmatter) is empty |
 | `description-too-short` | warning | Description under 50 characters |

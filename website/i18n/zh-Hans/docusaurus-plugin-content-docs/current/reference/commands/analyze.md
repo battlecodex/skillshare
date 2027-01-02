@@ -79,6 +79,7 @@ token 估算使用 `chars / 4` 作为近似值。
 | 规则 | 严重程度 | 检查内容 |
 |------|----------|----------------|
 | `missing-name` | error | `name` 字段为空或缺失 |
+| `invalid-name-format` | warning | 名称必须以小写英文字母或下划线开头，从第二个字符起也可以使用数字和连字符 |
 | `missing-description` | error | `description` 字段为空或缺失 |
 | `empty-body` | error | skill 正文（frontmatter 之后）为空 |
 | `description-too-short` | warning | 描述不足 50 个字符 |

@@ -79,6 +79,7 @@ token 估算採用 `chars / 4` 作為近似值。
 | Rule | Severity | What it checks |
 |------|----------|----------------|
 | `missing-name` | error | `name` 欄位為空或缺漏 |
+| `invalid-name-format` | warning | 名稱必須以小寫英文字母或底線開頭，從第二個字元起也可以使用數字和連字號 |
 | `missing-description` | error | `description` 欄位為空或缺漏 |
 | `empty-body` | error | Skill 內文（frontmatter 之後）為空 |
 | `description-too-short` | warning | Description 少於 50 個字元 |

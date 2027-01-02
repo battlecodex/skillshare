@@ -80,6 +80,7 @@ Ngoài phân tích token, `analyze` chạy một bộ máy lint tích hợp sẵ
 | Rule | Mức độ nghiêm trọng | Nội dung kiểm tra |
 |------|----------|----------------|
 | `missing-name` | error | Trường `name` trống hoặc bị thiếu |
+| `invalid-name-format` | warning | Tên phải bắt đầu bằng chữ cái ASCII viết thường hoặc dấu gạch dưới. Từ ký tự thứ hai có thể dùng thêm chữ số và dấu gạch nối |
 | `missing-description` | error | Trường `description` trống hoặc bị thiếu |
 | `empty-body` | error | Thân skill (sau frontmatter) trống |
 | `description-too-short` | warning | Mô tả dưới 50 ký tự |

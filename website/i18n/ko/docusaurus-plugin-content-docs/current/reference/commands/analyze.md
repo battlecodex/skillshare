@@ -79,6 +79,7 @@ skillshare analyze --fail-on error      # exit 1 when a skill has a lint error
 | Rule | Severity | 검사 내용 |
 |------|----------|----------------|
 | `missing-name` | error | `name` 필드가 비어 있거나 없음 |
+| `invalid-name-format` | warning | 이름은 영문 소문자 또는 밑줄로 시작해야 합니다. 두 번째 문자부터는 숫자와 하이픈도 사용할 수 있습니다 |
 | `missing-description` | error | `description` 필드가 비어 있거나 없음 |
 | `empty-body` | error | skill 본문(frontmatter 이후)이 비어 있음 |
 | `description-too-short` | warning | description이 50자 미만 |

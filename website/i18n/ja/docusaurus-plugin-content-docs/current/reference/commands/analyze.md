@@ -79,6 +79,7 @@ skillshare analyze --fail-on error      # exit 1 when a skill has a lint error
 | ルール | 重大度 | チェック内容 |
 |------|----------|----------------|
 | `missing-name` | error | `name` フィールドが空または欠落している |
+| `invalid-name-format` | warning | 名前の先頭は半角英小文字またはアンダースコア。2 文字目以降は半角数字とハイフンも使用可能 |
 | `missing-description` | error | `description` フィールドが空または欠落している |
 | `empty-body` | error | Skill 本文（フロントマター以降）が空である |
 | `description-too-short` | warning | 説明文が 50 文字未満 |
